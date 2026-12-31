@@ -346,3 +346,17 @@ input[type=range]{accent-color:var(--gold);cursor:ew-resize}
 }
 .quiet .hero .art{transform:none}
 .quiet .dial,.quiet .relic,.quiet .hero .frame::before{display:none}
+
+/* Basic bounds and contrast even if optional feature styles load late. */
+:where(main,dialog) img{max-inline-size:100%}
+:where(.chapterView,.chapterView>*,.story,.medal,.chapter){min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}
+:where(.chapterView img){display:block;width:100%;height:clamp(160px,54vw,222px);object-fit:cover;object-position:50% 62%}
+:where(.years,.languages){display:flex;align-items:center}
+:where(.years){flex-wrap:wrap;gap:6px}
+@media(max-width:600px){:where(.years strong){flex-basis:100%}}
+:where(.years button,.languages button,.readCV,.medalActions button,.gate button,.azBtn,button.flip){
+ appearance:none;border:1px solid #917641;background:#09261e;color:#ffe8ae;border-radius:8px;padding:6px 9px
+}
+:where(.years button,.languages button)[aria-pressed=true]{background:var(--metal,#ffdf85);color:#061b12}
+.chapterView img[src$="/azriel.png"]{object-position:50% 42%}
+.chapterView img[src$="/lounge.png"]{object-position:50% 53%}

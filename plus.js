@@ -186,7 +186,7 @@ if($('#pengalaman')){
   $('.years').append(btn)
   btn.onclick=()=>{
    for(const b of all('.years button'))b.setAttribute('aria-pressed',b===btn)
-   $('.chapterView').innerHTML='<img src="assets/'+pic+'" alt=""><div><h3>'+title+'</h3><p>'+copy+'</p><a href="'+link+'">'+label+' ↗</a></div>'
+   $('.chapterView').innerHTML='<img src="assets/'+pic+'" width="380" height="222" decoding="async" alt=""><div><h3>'+title+'</h3><p>'+copy+'</p><a href="'+link+'">'+label+' ↗</a></div>'
    theme()
   }
  }
