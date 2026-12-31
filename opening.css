@@ -106,3 +106,16 @@
 @keyframes purposeTitle{from{opacity:0;letter-spacing:.02em;filter:blur(7px);scale:1.04}to{opacity:1;filter:none;scale:1}}
 @keyframes purposeLine{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
 @keyframes purposePush{0%{opacity:.8;scale:.97}25%,80%{opacity:1}100%{opacity:0;scale:1.04}}
+
+.opening.showReel .credits{display:none}
+.azReel{position:absolute;inset:0;z-index:2;text-align:center}
+.opening .azReel canvas{z-index:0}
+.azEdition,.azReel p,.azDeck{position:absolute;left:0;right:0;margin:0;text-shadow:0 2px 10px #000}
+.azEdition{font:700 clamp(9px,1vw,14px) Jakarta,sans-serif;color:#f9db97;letter-spacing:.38em}
+.azReel p{font:italic clamp(18px,min(3.8dvh,5vw),38px)/1.2 Georgia,serif;color:#fff6d9}
+.azDeck{display:flex;justify-content:center;align-items:center;gap:10px;bottom:12%;padding-bottom:env(safe-area-inset-bottom)}
+.running .azDeck{bottom:2%}
+.azDeck button{color:#ffedc8;border:1px solid #ebd49566;border-radius:40px;background:#021311eb;font:700 clamp(12px,1.1vw,16px) Jakarta,sans-serif;padding:13px clamp(13px,2vw,30px)}
+.azDeck button:first-child,.azDeck button:hover{background:linear-gradient(120deg,#ffeec5,#dcb066);color:#12241c}
+.azReel i{position:absolute;bottom:0;left:0;width:100%;height:3px;background:#f1cc7c;transform-origin:left}
+@media(max-height:550px){.azDeck{bottom:3%}.azDeck button{padding:9px 15px}.azReel p{font-size:16px}}

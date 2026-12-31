@@ -280,14 +280,14 @@ prologue.innerHTML=`<small>AZ CINEMA &nbsp; ✦ &nbsp; PROLOGUE</small>
 <strong>Hope is hard.</strong></blockquote>
 <cite>LOKI &nbsp; / &nbsp; HEART OF THE TVA</cite>
 <div class="destinies"><button>▶ &nbsp; Cinema</button><button>✧ &nbsp; Explore</button><button>▤ &nbsp; Professional</button></div>
-<button class="previewIntro">Trailer &nbsp; ▷</button>`
+<button class="previewIntro">MEGABIT 9.0 &nbsp; ▷</button>`
 opening.append(prologue)
 const [cinemaWay,worldWay,cvWay]=prologue.querySelectorAll('.destinies button')
 function chooseWay(page,hash){
  const target=new URL(page,location.href)
  target.search=url.search;target.searchParams.set('lang',opening.lang)
  target.hash=hash
- try{sessionStorage.setItem('az-opening-purpose-1','seen')}catch{}
+ try{sessionStorage.setItem('az-timelines-1','seen')}catch{}
  if(page==='index.html'&&opening.lang===root.lang&&document.querySelector('.studioPlay')){
   leave(true)
   if(hash==='world')document.querySelector('#world').scrollIntoView()
@@ -298,6 +298,181 @@ cinemaWay.onclick=()=>chooseWay('index.html','screening')
 worldWay.onclick=()=>chooseWay('index.html','world')
 cvWay.onclick=()=>chooseWay('recruiter.html','')
 prologue.querySelector('.previewIntro').onclick=()=>{prologue.hidden=true;startMovie()}
+
+// AZRIEL • Photo overture. Cut positions are seconds in cinema-score.m4a.
+const overture=(()=>{
+ const layer=document.createElement('section')
+ layer.className='azReel'
+ layer.hidden=true
+ layer.innerHTML='<canvas aria-hidden="true"></canvas><div class="azEdition">AZ CINEMA &nbsp; ✦ &nbsp; TIMELINES</div><p lang="en">“This is my glorious purpose.”</p><div class="azDeck"><button></button><button></button><button></button></div><i></i>'
+ opening.append(layer)
+ const canvas=layer.querySelector('canvas'),ctx=canvas.getContext('2d')
+ const [play,mute,next]=layer.querySelectorAll('button')
+ const edition=layer.querySelector('.azEdition'),quote=layer.querySelector('p'),progress=layer.querySelector('i')
+ const cuts=[0,.94,1.84,2.69,3.56,4.44,5.32,5.91,6.49,7.06,7.47,7.93]
+ const names=['proxi-outdoor','maba-arrival','bof-mic','proxi-table','maba-stage','proxi-hall','bof-certificate','maba-class','proxi-friends','maba-seats','proxi-peace','bof-winner']
+ const images=[]
+ const mark=new Path2D('M0 200L60 0H125L185 200H134L124 161H59L48 200Z M71 120H113L92 43Z M195 0H356V37L256 158H356V200H190V164L292 42H195Z M375 0H516L547 31V102L519 127L558 200H501L465 133H425V200H375Z M425 42V92H488L497 83V51L488 42Z M575 0H625V200H575Z M650 0H807V42H700V79H793V120H700V158H807V200H650Z M830 0H880V157H990V200H830Z')
+ let raf=0,playing=false,poster=true,time=0,silent=false,epoch=0,token=0
+ const clamp=x=>Math.min(1,Math.max(0,x))
+ const ease=x=>{x=clamp(x);return x*x*(3-2*x)}
+ function photo(i,x,y,w,h,z=1){
+  const im=images[i%12]
+  if(!im?.naturalWidth)return
+  const scale=Math.max(w/im.naturalWidth,h/im.naturalHeight)*z
+  const sw=w/scale,sh=h/scale
+  ctx.drawImage(im,(im.naturalWidth-sw)*.5,(im.naturalHeight-sh)*.36,sw,sh,x,y,w,h)
+ }
+ function gradient(colors){
+  const g=ctx.createLinearGradient(0,0,0,200)
+  colors.forEach((c,i)=>g.addColorStop(i/(colors.length-1),c))
+  return g
+ }
+ function renderReel(){
+  if(layer.hidden)return
+  const w=canvas.width,h=canvas.height
+  const still=reduced.matches||root.classList.contains('quiet')
+  const t=poster?0:still?13:time
+  const size=Math.min(w*.86/1010,h*.33/200)
+  const mid=h*.46
+  const cut=cuts.filter(at=>at<=t).length-1
+  const dt=t-cuts[cut]
+  ctx.clearRect(0,0,w,h)
+  ctx.fillStyle='rgba(0,6,6,.58)';ctx.fillRect(0,0,w,h)
+  edition.style.bottom=(h-mid+size*136)/h*100+'%'
+  quote.style.top=(mid+size*139)/h*100+'%'
+  edition.style.opacity=poster?1:ease((t-10.4)/.8)
+  quote.style.opacity=poster?1:ease((t-11.29)/1)
+  progress.style.transform='scaleX('+time/15+')'
+  if(!poster&&t<9.67){
+   const a=images[cut]
+   const ar=a?.naturalWidth/a?.naturalHeight||1.5
+   const cw=Math.min(w,h*.79*ar),ch=cw/ar
+   ctx.save()
+   ctx.globalAlpha=1-ease((t-8.82)/.85)
+   ctx.fillStyle='#010505';ctx.fillRect(0,0,w,h)
+   const zoom=1+.08*(cut%2?Math.max(0,1-dt):dt)
+   const left=(w-cw)/2,top=(h-ch)/2
+   if(left>4){
+    photo((cut+11)%12,0,top,left-3,ch,1.15)
+    photo((cut+1)%12,w-left+3,top,left-3,ch,1.15)
+    ctx.fillStyle='#00251aca';ctx.fillRect(0,0,w,h)
+   }
+   photo(cut,left,top,cw,ch,zoom)
+   ctx.fillStyle='#00342926';ctx.fillRect(left,top,cw,ch)
+   ctx.fillStyle='#e8cb88';ctx.fillRect(left,top,cw,1);ctx.fillRect(left,top+ch,cw,1)
+   ctx.restore()
+  }
+  if(!poster&&t<8.82)return
+  const pull=poster?1:ease((t-8.82)/2.47)
+  const depth=1/(.026+.974*pull)
+  const metal=poster?.32:ease((t-10.56)/1.5)
+  ctx.save()
+  ctx.globalAlpha=poster?1:ease((t-8.82)/.72)
+  ctx.translate(w/2,mid)
+  ctx.scale(size*depth,size*depth)
+  ctx.transform(1,0,-.105,1,0,0)
+  ctx.translate(-399-96*pull,-100)
+  ctx.lineJoin='round'
+  for(let j=13;j>0;j--){
+   ctx.save();ctx.translate(-j*.52,j)
+   ctx.lineWidth=3;ctx.strokeStyle=j===13?'#947038':j===10?'#d9b771':'#15201e'
+   ctx.stroke(mark);ctx.fillStyle='#101817';ctx.fill(mark,'evenodd');ctx.restore()
+  }
+  ctx.save()
+  ctx.clip(mark,'evenodd')
+  ctx.fillStyle='#155145';ctx.fillRect(0,0,1000,200)
+  const edges=[0,187,365,564,638,818,992]
+  const picks=poster?[2,3,5,7,11,10]:[0,8,11,4,6,1]
+  picks.forEach((n,i)=>photo(n,edges[i],0,edges[i+1]-edges[i],200,1+.08*(1-pull)))
+  ctx.fillStyle=gradient(['#ffe6ab70','#0000','#00191233','#011c19c0'])
+  ctx.fillRect(0,0,1000,200)
+  ctx.save();ctx.globalAlpha*=metal
+  ctx.fillStyle=gradient(['#ffe3a1','#fffde9','#c79a52','#684421','#fae4a9','#fff5ce','#b28240'])
+  ctx.fillRect(0,0,1000,200);ctx.restore()
+  if(!poster){
+   const x=(t-11.29)*650-200
+   const glow=ctx.createLinearGradient(x,0,x+260,80)
+   glow.addColorStop(0,'#fff0');glow.addColorStop(.5,'#fffdeedb');glow.addColorStop(1,'#fff0')
+   ctx.fillStyle=glow;ctx.fillRect(0,0,1000,200)
+  }
+  ctx.restore()
+  ctx.strokeStyle=gradient(['#fffde4','#edc16c','#956630','#ffedb5','#815328'])
+  ctx.lineWidth=4;ctx.stroke(mark)
+  ctx.strokeStyle='#fff5cc';ctx.lineWidth=1;ctx.stroke(mark)
+  ctx.restore()
+ }
+ function resize(){
+  if(layer.hidden)return
+  const r=Math.min(2,1800/Math.max(innerWidth,innerHeight),devicePixelRatio)
+  canvas.width=Math.round(layer.clientWidth*r);canvas.height=Math.round(layer.clientHeight*r)
+  renderReel()
+ }
+ function words(){
+  play.textContent=poster?(introEnglish?'▶  Play intro  ·  00:15':'▶  Putar intro  ·  00:15'):playing?(introEnglish?'Ⅱ Pause':'Ⅱ Jeda'):(introEnglish?'▶ Resume':'▶ Lanjutkan')
+  mute.hidden=poster||silent
+  mute.textContent=score.muted?(introEnglish?'Sound on':'Suara on'):(introEnglish?'Mute':'Bisukan')
+  next.textContent='Menu →'
+ }
+ function stop(){
+  token++;playing=false;cancelAnimationFrame(raf);score.pause();words()
+ }
+ function close(){
+  if(layer.hidden)return
+  stop();layer.hidden=true;opening.classList.remove('showReel')
+  canvas.width=1;canvas.height=1
+ }
+ function finish(){close();endMovie()}
+ function tick(){
+  if(!playing)return
+  time=silent?(performance.now()-epoch)/1000:score.currentTime
+  if(time>=15)return finish()
+  score.volume=.76*clamp((15-time)/1.3)
+  renderReel()
+  raf=requestAnimationFrame(tick)
+ }
+ function begin(){
+  if(playing)return stop()
+  const id=++token
+  poster=false;playing=true
+  layer.classList.add('running')
+  function fallback(){
+   if(id!==token||silent)return
+   score.pause();silent=true;epoch=performance.now()-time*1000;words()
+  }
+  if(!silent){
+   score.currentTime=time
+   score.play().catch(fallback)
+   setTimeout(()=>{if(id===token&&score.readyState<2)fallback()},3500)
+  }else epoch=performance.now()-time*1000
+  words();tick()
+ }
+ function show(){
+  prologue.hidden=true;slate.hidden=true
+  opening.removeAttribute('aria-labelledby')
+  opening.setAttribute('aria-label','AZRIEL · This is my glorious purpose.')
+  opening.classList.add('showReel')
+  layer.hidden=false;layer.classList.remove('running')
+  poster=true;time=0;silent=false
+  if(!images.length)names.forEach(name=>{
+   const img=new Image()
+   images.push(img);img.onload=()=>{if(!playing)renderReel()}
+   img.src='assets/'+name+'.jpg'
+  })
+  score.preload='auto'
+  words();resize();play.focus({preventScroll:true})
+ }
+ play.onclick=begin
+ mute.onclick=()=>{score.muted=!score.muted;words()}
+ next.onclick=finish
+ languages.addEventListener('click',words)
+ addEventListener('resize',resize)
+ addEventListener('pagehide',()=>{if(playing)stop()})
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop()})
+ return {show,close}
+})()
+prologue.insertAdjacentHTML('beforeend','<button class="previewIntro">↻ AZRIEL</button>')
+prologue.lastElementChild.onclick=overture.show
 function showOpening(){
  if(opening.open)return
  closing=false
@@ -309,15 +484,16 @@ function showOpening(){
  labels()
  opening.classList.remove('hasMovie')
  opening.showModal()
- watch.focus({preventScroll:true})
+ overture.show()
  landscape()
 }
 function leave(immediate){
  if(closing)return
  closing=true
+ overture.close()
  halt();active=false
  opened=true
- try{sessionStorage.setItem('az-opening-purpose-1','seen')}catch{}
+ try{sessionStorage.setItem('az-timelines-1','seen')}catch{}
  const finish=()=>{
   cancelAnimationFrame(frame)
   if(location.hash==='#intro')history.replaceState(null,'',location.pathname+location.search)
@@ -346,7 +522,7 @@ addEventListener('resize',landscape)
 reduced.addEventListener('change',landscape)
 replay.onclick=showOpening
 let opened=false
-try{opened=sessionStorage.getItem('az-opening-purpose-1')==='seen'}catch{}
+try{opened=sessionStorage.getItem('az-timelines-1')==='seen'}catch{}
 if(location.hash==='#intro'||(!opened&&(!location.hash||location.hash==='#beranda')))showOpening()
 addEventListener('hashchange',()=>{if(location.hash==='#intro')showOpening()})
 
