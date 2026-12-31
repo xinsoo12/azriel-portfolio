@@ -141,41 +141,132 @@ function landscape(){
 }
 const trailer=document.createElement('div')
 trailer.className='teaser'
-trailer.innerHTML='<video playsinline muted preload="none" poster="assets/teaser.jpg" aria-label="Trailer"></video><div class="transport"><button class="playIntro"></button><input aria-label="Trailer" type="range" min="0" max="14.5" step=".01" value="0"><button class="sound"></button></div>'
+trailer.innerHTML=`<video playsinline muted preload="none" poster="assets/film3.jpg" aria-label="MEGABIT 9.0"></video>
+ <div class="transport">
+  <button class="playIntro"></button>
+  <input aria-label="Trailer" type="range" min="0" max="61" step=".01" value="0">
+  <time>00:00</time><button class="sound"></button>
+ </div>`
 opening.append(trailer)
 const movie=trailer.querySelector('video')
 const sound=trailer.querySelector('.sound')
 const pause=trailer.querySelector('.playIntro')
 const scrub=trailer.querySelector('input')
 const scene=opening.querySelector('.titleScene')
+const score=new Audio()
+score.preload='none'
+score.src='assets/cinema-score.m4a'
+const slate=document.createElement('section')
+slate.className='nameSlate'
+slate.innerHTML=`<div class="slateText"><h2 id="slateName">Azriel Raihan <br>Eldova Hartoto</h2>
+ <p lang="en">“This is my glorious purpose.”</p></div>
+ <div class="slateActions"><button class="watchMegabit">▶ &nbsp; Trailer &nbsp; · &nbsp; MEGABIT 9.0</button><button class="goPrologue"></button></div>`
+opening.append(slate)
+const watch=slate.querySelector('.watchMegabit')
+const forward=slate.querySelector('.goPrologue')
+// The first musical accent ends the title. The gallery clip always remains muted.
+const lead=5.77
+let active=false,rolling=false,position=0,updateId=0,serial=0
+const stampTime=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0')
 function labels(){
- sound.textContent=movie.muted?(introEnglish?'Sound on':'Nyalakan suara'):(introEnglish?'Mute':'Matikan suara')
- pause.textContent=movie.paused?(introEnglish?'▶ Play':'▶ Putar'):(introEnglish?'Ⅱ Pause':'Ⅱ Jeda')
+ forward.textContent=introEnglish?'Continue →':'Lanjut →'
+ sound.textContent=score.muted?(introEnglish?'Sound on':'Nyalakan suara'):(introEnglish?'Mute':'Matikan suara')
+ pause.textContent=rolling?(introEnglish?'Ⅱ Pause':'Ⅱ Jeda'):(introEnglish?'▶ Play':'▶ Putar')
 }
 languages.addEventListener('click',labels)
-pause.onclick=()=>movie.paused?movie.play().catch(endMovie):movie.pause()
-sound.onclick=()=>{movie.muted=!movie.muted;labels()}
-movie.onplay=movie.onpause=labels
-movie.ontimeupdate=()=>{scrub.value=movie.currentTime}
-scrub.oninput=()=>movie.currentTime=Number(scrub.value)
-movie.onended=movie.onerror=endMovie
+function paintTrailer(){
+ scrub.value=position
+ trailer.querySelector('time').textContent=stampTime(position)
+ slate.hidden=position>=lead
+ const push=slate.querySelector('.slateText').getAnimations()[0]
+ if(push){push.pause();push.currentTime=position*1000}
+ const remaining=Number(scrub.max)-position
+ score.volume=.76*Math.min(1,Math.max(0,remaining/1.8))
+ movie.style.opacity=remaining<1?String(Math.max(0,remaining)):'1'
+}
+function halt(){
+ serial++
+ rolling=false
+ cancelAnimationFrame(updateId)
+ movie.pause();score.pause()
+ labels()
+}
 function endMovie(){
- movie.pause()
- trailer.hidden=true
- scene.hidden=false
+ halt();active=false
+ trailer.hidden=true;slate.hidden=true;scene.hidden=true;prologue.hidden=false
  opening.classList.remove('hasMovie')
- if(opening.open)entry.focus({preventScroll:true})
+ opening.removeAttribute('aria-label')
+ opening.setAttribute('aria-labelledby','openingName')
+ if(opening.open)cinemaWay.focus({preventScroll:true})
+}
+function runTrailer(){
+ const attempt=++serial
+ rolling=true;labels()
+ const intro=position<lead
+ score.currentTime=position
+ const fail=()=>{if(attempt===serial)halt()}
+ const tick=()=>{
+  if(!rolling||serial!==attempt)return
+  if(position<lead){
+   position=score.currentTime
+   if(position>=lead){
+    movie.currentTime=0
+    movie.play().catch(fail)
+   }
+  }else{
+   position=lead+movie.currentTime
+   if(!movie.seeking&&movie.readyState>=2&&Math.abs(score.currentTime-position)>.25)score.currentTime=position
+  }
+  paintTrailer()
+  updateId=requestAnimationFrame(tick)
+ }
+ score.play().catch(fail)
+ if(!intro)movie.play().catch(fail)
+ updateId=requestAnimationFrame(tick)
+}
+movie.onloadedmetadata=()=>{if(Number.isFinite(movie.duration))scrub.max=lead+movie.duration}
+movie.onwaiting=()=>{if(active&&position>=lead)score.pause()}
+movie.onplaying=()=>{
+ if(!active||!rolling){movie.pause();return}
+ score.currentTime=lead+movie.currentTime
+ if(score.paused)score.play().catch(halt)
+}
+movie.onended=()=>{if(active)endMovie()}
+movie.onerror=score.onerror=()=>{
+ if(!active)return
+ endMovie()
+ prologue.querySelector('.previewIntro').textContent=introEnglish?'Retry trailer ↻':'Coba lagi ↻'
+}
+pause.onclick=()=>rolling?halt():runTrailer()
+sound.onclick=()=>{score.muted=!score.muted;labels()}
+scrub.oninput=()=>{
+ const resume=rolling
+ halt()
+ position=Number(scrub.value)
+ movie.currentTime=Math.max(0,position-lead)
+ paintTrailer()
+ if(resume)runTrailer()
 }
 function startMovie(){
- scene.hidden=true
- trailer.hidden=false
+ halt()
+ active=true;position=0
+ scene.hidden=true;prologue.hidden=true;trailer.hidden=false
  opening.classList.add('hasMovie')
- if(!movie.hasAttribute('src'))movie.src='assets/trailer.mp4'
- movie.currentTime=0
+ opening.setAttribute('aria-label','MEGABIT 9.0')
+ opening.removeAttribute('aria-labelledby')
  movie.muted=true
- labels()
- movie.play().catch(err=>{if(err.name!=='NotAllowedError'&&err.name!=='AbortError')endMovie()})
+ movie.preload='auto'
+ if(!movie.hasAttribute('src')||movie.error)movie.src='assets/film3.mp4'
+ if(score.error)score.load()
+ movie.currentTime=0
+ slate.hidden=false;paintTrailer()
+ pause.focus({preventScroll:true})
+ runTrailer()
 }
+watch.onclick=startMovie
+forward.onclick=endMovie
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)halt()})
+addEventListener('pagehide',halt)
 const prologue=document.createElement('section')
 prologue.className='prologue'
 prologue.innerHTML=`<small>AZ CINEMA &nbsp; ✦ &nbsp; PROLOGUE</small>
@@ -192,7 +283,7 @@ function chooseWay(page,hash){
  const target=new URL(page,location.href)
  target.search=url.search;target.searchParams.set('lang',opening.lang)
  target.hash=hash
- try{sessionStorage.setItem('az-opening-stories-1','seen')}catch{}
+ try{sessionStorage.setItem('az-opening-purpose-1','seen')}catch{}
  if(page==='index.html'&&opening.lang===root.lang&&document.querySelector('.studioPlay')){
   leave(true)
   if(hash==='world')document.querySelector('#world').scrollIntoView()
@@ -208,17 +299,21 @@ function showOpening(){
  closing=false
  opening.classList.remove('leaving')
  setTitleLanguage(en)
- trailer.hidden=true;scene.hidden=true;prologue.hidden=false
+ trailer.hidden=true;scene.hidden=true;prologue.hidden=true;slate.hidden=false
+ opening.removeAttribute('aria-label')
+ opening.setAttribute('aria-labelledby','slateName')
+ labels()
  opening.classList.remove('hasMovie')
  opening.showModal()
+ watch.focus({preventScroll:true})
  landscape()
 }
 function leave(immediate){
  if(closing)return
  closing=true
- movie.pause()
+ halt();active=false
  opened=true
- try{sessionStorage.setItem('az-opening-stories-1','seen')}catch{}
+ try{sessionStorage.setItem('az-opening-purpose-1','seen')}catch{}
  const finish=()=>{
   cancelAnimationFrame(frame)
   if(location.hash==='#intro')history.replaceState(null,'',location.pathname+location.search)
@@ -240,14 +335,14 @@ entry.onclick=()=>leave(false)
 skip.onclick=()=>leave(true)
 opening.oncancel=e=>{e.preventDefault();leave(true)}
 opening.onkeydown=e=>{
- if(e.key==='Enter'&&!e.target.matches('button'))leave(false)
+ if(e.key==='Enter'&&!e.target.matches('button,input,a'))leave(false)
  if(e.code==='Space'&&!trailer.hidden&&!e.target.matches('button,input')){e.preventDefault();pause.click()}
 }
 addEventListener('resize',landscape)
 reduced.addEventListener('change',landscape)
 replay.onclick=showOpening
 let opened=false
-try{opened=sessionStorage.getItem('az-opening-stories-1')==='seen'}catch{}
+try{opened=sessionStorage.getItem('az-opening-purpose-1')==='seen'}catch{}
 if(location.hash==='#intro'||(!opened&&(!location.hash||location.hash==='#beranda')))showOpening()
 addEventListener('hashchange',()=>{if(location.hash==='#intro')showOpening()})
 
