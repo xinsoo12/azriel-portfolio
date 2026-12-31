@@ -21,6 +21,7 @@ search.setAttribute('aria-label',search.placeholder)
 const results=menuBody.querySelector('.results')
 const modes=menuBody.querySelector('.modes')
 const choices=[
+ ['index.html#stories',tr('Pohon cerita','Story tree'),'multiverse timeline bioskop az cinema'],
  ['index.html#world','Explore Mode','islands map pulau peta 3d'],
  ['kontak.html#guestbook',tr('Buku tamu','Guestbook'),'message pesan'],
  ['index.html#roles',tr('Pilih karakter','Character selection'),'developer leader creative'],
@@ -251,7 +252,7 @@ function direct(){
  const key=location.hash
  if(key==='#comic')$('.roleTitle button')?.click()
  if(key==='#credits')$('.creditsBtn')?.click()
- if(['#world','#guestbook','#roles','#idcard'].includes(key))$(key)?.scrollIntoView()
+ if(['#stories','#world','#guestbook','#roles','#idcard'].includes(key))$(key)?.scrollIntoView()
 }
 addEventListener('hashchange',direct)
 direct()

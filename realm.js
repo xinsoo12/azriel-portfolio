@@ -7,11 +7,6 @@
  const quiet=()=>reduced.matches||root.classList.contains('quiet')
  const clamp=(n,a,b)=>Math.max(a,Math.min(n,b))
  const tau=Math.PI*2
- function sky(){
-  const h=new Date().getHours()
-  root.dataset.light=h<5||h>=19?'stars':h<10?'dawn':h<16?'day':'sunset'
- }
- sky();setInterval(sky,60000)
  // Schedule frames only while a scene is visible. Repaint stationary scenes after resize.
  function scene(node,paint){
   let visible=false,id=0,last=0

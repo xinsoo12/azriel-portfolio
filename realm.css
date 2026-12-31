@@ -1,9 +1,4 @@
-/* The sky follows the visitor's local clock. Keep their chosen accent palette. */
 :root{--sky:#135543;--air:#47d6b4}
-:root[data-light=dawn]{--sky:#894e48;--air:#ffb979}
-:root[data-light=sunset]{--sky:#803660;--air:#ff8d58}
-:root[data-light=stars]{--sky:#192952;--air:#827dff}
-:root.aurora{--sky:#582a88;--air:#35ffe0}
 html:not(.quiet) #dust{background:radial-gradient(ellipse at 85% 12%,color-mix(in srgb,var(--sky) 62%,transparent),transparent 65%),radial-gradient(ellipse at 8% 70%,color-mix(in srgb,var(--air) 12%,transparent),transparent 55%)}
 html:not(.quiet) #beranda{background:radial-gradient(ellipse at 76% 43%,color-mix(in srgb,var(--sky) 79%,transparent),transparent 55%)}
 .aurora body:before{content:'';position:fixed;inset:-20%;pointer-events:none;z-index:2;mix-blend-mode:screen;background:repeating-linear-gradient(115deg,transparent 0 12%,#18ffc120 17%,#a443ff29 22%,transparent 26%);mask-image:linear-gradient(black,transparent 74%)}

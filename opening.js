@@ -44,7 +44,7 @@ function setTitleLanguage(english){
  fast.href='recruiter.html?lang='+opening.lang
  skip.textContent=english?'Skip ↗':'Lewati ↗'
  entry.textContent=english?'Enter portfolio   →':'Masuk portofolio   →'
- opening.querySelector('.edition').textContent=english?'PORTFOLIO':'PORTOFOLIO'
+ opening.querySelector('.edition').textContent=english?'AZ CINEMA · STORY TREE':'AZ CINEMA · POHON CERITA'
  opening.querySelector('.credits b').textContent=english?'INFORMATION TECHNOLOGY':'TEKNOLOGI INFORMASI'
 }
 for(const code of ['id','en']){

@@ -16,11 +16,12 @@ videoArea.className='videoArea'
 videoArea.hidden=true
 videoArea.innerHTML=`
  <div class="feature">
+  <div class="cinemaSign">✦ &nbsp; AZ CINEMA &nbsp; ✦</div>
   <div class="playerShell">
    <video controls playsinline preload="none"></video>
    <button class="posterPlay"><span>▶</span></button>
   </div>
-  <div class="featureLine"><h3></h3><time></time></div>
+  <div class="featureLine"><h3></h3><time></time><button class="lightSwitch" aria-pressed="false"></button></div>
   <p role="status" class="videoError" hidden></p>
  </div>
  <div class="playlist"></div>`
@@ -29,6 +30,16 @@ const player=videoArea.querySelector('video')
 const startFilm=$('.posterPlay')
 const videoError=$('.videoError')
 const list=$('.playlist')
+const dimmer=videoArea.querySelector('.lightSwitch')
+function lights(dim){
+ document.body.classList.toggle('houseDark',dim)
+ dimmer.setAttribute('aria-pressed',dim)
+ dimmer.textContent=dim?tr('Nyalakan lampu','Lights on'):tr('Redupkan lampu','Dim lights')
+}
+lights(false)
+dimmer.onclick=()=>lights(!document.body.classList.contains('houseDark'))
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lights(false)})
+document.addEventListener('focusin',e=>{if(!e.target.closest('.feature'))lights(false)})
 let filmIndex=0
 const positionKey='az-film-position'
 function saveFilm(){
@@ -60,6 +71,7 @@ function playFilm(){
   resumeAt=0
  }
  player.controls=true
+ if(!reduced.matches&&!root.classList.contains('quiet'))videoArea.querySelector('.feature').scrollIntoView({block:'center',behavior:'smooth'})
  startFilm.hidden=true
  player.play().catch(error=>{
   if(error.name==='NotAllowedError')startFilm.hidden=false
@@ -91,7 +103,7 @@ function selectFormat(videos){
  $('.launch').hidden=videos
  videoArea.hidden=!videos
  for(const btn of formats.children)btn.setAttribute('aria-pressed',(btn.dataset.kind==='videos')===videos)
- if(!videos)player.pause()
+ if(!videos){player.pause();lights(false)}
 }
 formats.onclick=e=>{
  const btn=e.target.closest('button')

@@ -36,3 +36,25 @@
  .featureLine{padding:12px}
  .featureLine h3{font-size:24px}
 }
+
+.videoArea{display:block;max-width:1040px;margin:24px auto}
+.feature{position:relative;padding:14px clamp(12px,5vw,72px) 0;text-align:center;border-radius:14px 14px 0 0;background:linear-gradient(to right,#0008,transparent 10% 90%,#0008),repeating-linear-gradient(90deg,var(--hall),var(--velvet) 14px,var(--hall) 27px)}
+.cinemaSign{color:var(--gold);font-size:clamp(12px,1.4vw,18px);padding:12px 20px;background:var(--hall);border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:4px;display:inline-block;margin:8px 0 24px;text-shadow:0 0 12px var(--gold)}
+.playerShell{box-shadow:0 0 0 2px var(--gold),0 0 38px #ffe8a02b}
+.featureLine{background:var(--hall);margin-top:12px;flex-wrap:wrap}
+.featureLine time{margin-right:auto}
+.featureLine .lightSwitch{font-size:12px}
+.playlist{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.playlist button{display:block;padding:8px 8px 12px;border-radius:8px}
+.playlist small{display:inline-block;margin:12px 10px 0 4px}
+.playlist [aria-pressed=true]{outline:1px solid var(--gold);box-shadow:0 0 16px #ffe28d22}
+.houseDark .feature{z-index:20;box-shadow:0 0 0 200vmax #000e}
+.houseDark .cinemaSign{opacity:.35}
+@media(max-width:600px){
+ .playlist{grid-template-columns:1fr}
+ .playlist button{display:grid;grid-template-columns:35% 1fr;padding:7px}
+ .playlist small{display:block;margin:0 0 6px}
+ .featureLine{padding:10px;gap:8px}
+ .featureLine h3{font-size:21px}
+ .featureLine .lightSwitch{padding:8px 10px}
+}
