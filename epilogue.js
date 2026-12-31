@@ -105,10 +105,11 @@
  }
  if($('#galeri')){
   const room=create('section','posterLobby','<h3>'+tr('Lobi bioskop','Cinema lobby')+'</h3>')
-  const cards=[['stage.jpg',tr('Di balik acara','Behind the scenes')],['film1.jpg',tr('Film dokumentasi','Aftermovie')],['film2.jpg','PROXIMITY'],['film3.jpg','MEGABIT 9.0']]
+  const cards=[['stage.jpg',tr('Di balik acara','Behind the scenes')],['film1.jpg',tr('Film dokumentasi','Aftermovie')],['film2.jpg','PROXIMITY'],['film3.jpg','AZRIEL × MEGABIT 9.0 · 01:02']]
   cards.forEach(([file,title],i)=>{
    const b=create('button','',`<img loading="lazy" src="assets/${file}" alt=""><span>▶ ${title}</span>`)
    b.onclick=()=>{
+    if(i===3){location.assign('index.html?lang='+root.lang+'&v=megacut3#intro');return}
     if(!i){$('.formats button[data-kind="photos"]').click();$('.launch').click();return}
     $('.formats button[data-kind="videos"]').click()
     all('.playlist button')[i-1].click()

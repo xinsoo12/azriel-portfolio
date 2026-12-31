@@ -144,8 +144,8 @@ trailer.className='teaser'
 trailer.innerHTML=`<video playsinline muted preload="none" poster="assets/film3.jpg" aria-label="MEGABIT 9.0"></video>
  <div class="transport">
   <button class="playIntro"></button>
-  <input aria-label="Trailer" type="range" min="0" max="52.55" step=".01" value="0">
-  <time>00:00</time><button class="sound"></button>
+  <input aria-label="Trailer" type="range" min="0" max="61.783" step=".01" value="0">
+  <time>00:00</time><button class="sound"></button><button class="filmMenu">Menu</button>
  </div>`
 opening.append(trailer)
 const movie=trailer.querySelector('video')
@@ -156,34 +156,26 @@ const scene=opening.querySelector('.titleScene')
 const score=new Audio()
 score.preload='none'
 score.src='assets/cinema-score.m4a'
-const slate=document.createElement('section')
-slate.className='nameSlate'
-slate.innerHTML=`<div class="slateText"><h2 id="slateName">Azriel Raihan <br>Eldova Hartoto</h2>
- <p lang="en">“This is my glorious purpose.”</p></div>
- <div class="slateActions"><button class="watchMegabit">▶ &nbsp; Trailer &nbsp; · &nbsp; MEGABIT 9.0</button><button class="goPrologue"></button></div>`
-opening.append(slate)
-const watch=slate.querySelector('.watchMegabit')
-const forward=slate.querySelector('.goPrologue')
-// The first musical accent ends the title. The gallery clip always remains muted.
-const lead=5.77
+// One clock for the animated title and the silent MEGABIT footage.
+const lead=15
+const filmMenu=trailer.querySelector('.filmMenu')
 // Keep the gallery source intact. Trailer time zero follows the sign shot.
 const filmIn=8.65
 const filmClock=()=>Math.max(0,movie.currentTime-filmIn)
 let active=false,rolling=false,position=0,updateId=0,serial=0
 const stampTime=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0')
 function labels(){
- forward.textContent=introEnglish?'Continue →':'Lanjut →'
+
  sound.textContent=score.muted?(introEnglish?'Sound on':'Nyalakan suara'):(introEnglish?'Mute':'Matikan suara')
  pause.textContent=rolling?(introEnglish?'Ⅱ Pause':'Ⅱ Jeda'):(introEnglish?'▶ Play':'▶ Putar')
 }
 languages.addEventListener('click',labels)
 function paintTrailer(){
  scrub.value=position
- trailer.querySelector('time').textContent=stampTime(position)
- movie.style.visibility=movie.currentTime<filmIn-.03?'hidden':'visible'
- slate.hidden=position>=lead
- const push=slate.querySelector('.slateText').getAnimations()[0]
- if(push){push.pause();push.currentTime=position*1000}
+ trailer.querySelector('time').textContent=stampTime(position)+' / '+stampTime(Math.round(Number(scrub.max)))
+ trailer.style.background=position<lead?'transparent':'black'
+ movie.style.visibility=position<lead||movie.currentTime<filmIn-.03?'hidden':'visible'
+ overture.paint(position)
  const remaining=Number(scrub.max)-position
  score.volume=.76*Math.min(1,Math.max(0,remaining/1.8))
  movie.style.opacity=remaining<1?String(Math.max(0,remaining)):'1'
@@ -197,10 +189,10 @@ function halt(){
 }
 function endMovie(){
  halt();active=false
- trailer.hidden=true;slate.hidden=true;scene.hidden=true;prologue.hidden=false
+ trailer.hidden=true;overture.close();scene.hidden=true;prologue.hidden=false
  opening.classList.remove('hasMovie')
  opening.removeAttribute('aria-label')
- opening.setAttribute('aria-labelledby','openingName')
+ opening.setAttribute('aria-label','AZ Cinema')
  if(opening.open)cinemaWay.focus({preventScroll:true})
 }
 function runTrailer(){
@@ -215,7 +207,7 @@ function runTrailer(){
   if(position<lead){
    position=score.currentTime
    if(position>=lead){
-    movie.currentTime=filmIn
+    if(Math.abs(movie.currentTime-filmIn)>.08)movie.currentTime=filmIn
     movie.play().catch(fail)
    }
   }else{
@@ -230,18 +222,19 @@ function runTrailer(){
  if(!intro)movie.play().catch(fail)
  updateId=requestAnimationFrame(tick)
 }
+movie.onseeked=()=>{if(active&&!rolling)paintTrailer()}
 movie.onloadedmetadata=()=>{if(Number.isFinite(movie.duration))scrub.max=lead+movie.duration-filmIn}
 movie.onwaiting=()=>{if(active&&position>=lead)score.pause()}
 movie.onplaying=()=>{
- if(!active||!rolling){movie.pause();return}
- score.currentTime=lead+filmClock()
+ if(!active||!rolling||position<lead){movie.pause();return}
+ if(Math.abs(score.currentTime-lead-filmClock())>.18)score.currentTime=lead+filmClock()
  if(score.paused)score.play().catch(halt)
 }
 movie.onended=()=>{if(active)endMovie()}
 movie.onerror=score.onerror=()=>{
  if(!active)return
  endMovie()
- prologue.querySelector('.previewIntro').textContent=introEnglish?'Retry trailer ↻':'Coba lagi ↻'
+ cinemaWay.textContent=introEnglish?'Retry trailer ↻':'Coba lagi ↻'
 }
 pause.onclick=()=>rolling?halt():runTrailer()
 sound.onclick=()=>{score.muted=!score.muted;labels()}
@@ -258,21 +251,21 @@ function startMovie(){
  halt()
  active=true;position=0
  scene.hidden=true;prologue.hidden=true;trailer.hidden=false
+ overture.start()
  opening.classList.add('hasMovie')
  opening.setAttribute('aria-label','MEGABIT 9.0')
  opening.removeAttribute('aria-labelledby')
  movie.muted=true
  movie.preload='auto'
  if(!movie.hasAttribute('src')||movie.error)movie.src='assets/film3.mp4'
- else movie.load()
+
  if(score.error)score.load()
  movie.currentTime=filmIn
- slate.hidden=false;paintTrailer()
+ paintTrailer()
  pause.focus({preventScroll:true})
  runTrailer()
 }
-watch.onclick=startMovie
-forward.onclick=endMovie
+filmMenu.onclick=endMovie
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)halt()})
 addEventListener('pagehide',halt)
 const prologue=document.createElement('section')
@@ -283,41 +276,41 @@ prologue.innerHTML=`<small>AZ CINEMA &nbsp; ✦ &nbsp; PROLOGUE</small>
 <span>Trying to fix what’s broken is hard.</span>
 <strong>Hope is hard.</strong></blockquote>
 <cite>LOKI &nbsp; / &nbsp; HEART OF THE TVA</cite>
-<div class="destinies"><button>▶ &nbsp; Cinema</button><button>✧ &nbsp; Explore</button><button>▤ &nbsp; Professional</button></div>
-<button class="previewIntro">MEGABIT 9.0 &nbsp; ▷</button>`
+<div class="destinies"><button>▶ &nbsp; Cinema · MEGABIT 9.0</button><button>✧ &nbsp; Explore</button><button>▤ &nbsp; Professional</button></div>
+<button class="previewIntro">▶ &nbsp; AZ Portfolio · 01–07</button>`
 opening.append(prologue)
 const [cinemaWay,worldWay,cvWay]=prologue.querySelectorAll('.destinies button')
 function chooseWay(page,hash){
  const target=new URL(page,location.href)
  target.search=url.search;target.searchParams.set('lang',opening.lang)
  target.hash=hash
- try{sessionStorage.setItem('az-timelines-2','seen')}catch{}
+ try{sessionStorage.setItem('az-film-3','seen')}catch{}
  if(page==='index.html'&&opening.lang===root.lang&&document.querySelector('.studioPlay')){
   leave(true)
   if(hash==='world')document.querySelector('#world').scrollIntoView()
   else document.querySelector('.studioPlay').click()
  }else location.assign(target.href)
 }
-cinemaWay.onclick=()=>chooseWay('index.html','screening')
+cinemaWay.onclick=startMovie
 worldWay.onclick=()=>chooseWay('index.html','world')
 cvWay.onclick=()=>chooseWay('recruiter.html','')
-prologue.querySelector('.previewIntro').onclick=()=>{prologue.hidden=true;startMovie()}
+prologue.querySelector('.previewIntro').onclick=()=>chooseWay('index.html','screening')
 
 // AZRIEL • Photo overture. Cut positions are seconds in cinema-score.m4a.
 const overture=(()=>{
  const layer=document.createElement('section')
  layer.className='azReel'
  layer.hidden=true
- layer.innerHTML='<canvas aria-hidden="true"></canvas><div class="azEdition">AZ CINEMA &nbsp; ✦ &nbsp; TIMELINES</div><p lang="en">“This is my glorious purpose.”</p><div class="azDeck"><button></button><button></button><button></button></div><i></i>'
+ layer.innerHTML='<canvas aria-hidden="true"></canvas><div class="azEdition">AZ CINEMA &nbsp; ✦ &nbsp; MEGABIT 9.0</div><p lang="en">“This is my glorious purpose.”</p><div class="azDeck"><button></button><button></button></div>'
  opening.append(layer)
  const canvas=layer.querySelector('canvas'),ctx=canvas.getContext('2d')
- const [play,mute,next]=layer.querySelectorAll('button')
- const edition=layer.querySelector('.azEdition'),quote=layer.querySelector('p'),progress=layer.querySelector('i')
+ const [play,next]=layer.querySelectorAll('button')
+ const edition=layer.querySelector('.azEdition'),quote=layer.querySelector('p')
  const cuts=[0,.94,1.84,2.69,3.56,4.44,5.32,5.91,6.49,7.06,7.47,7.93]
  const names=['proxi-outdoor','maba-arrival','bof-mic','proxi-table','maba-stage','proxi-hall','bof-certificate','maba-class','proxi-friends','maba-seats','proxi-peace','bof-winner']
  const images=[]
  const mark=new Path2D('M0 200L60 0H125L185 200H134L124 161H59L48 200Z M71 120H113L92 43Z M195 0H356V37L256 158H356V200H190V164L292 42H195Z M375 0H516L547 31V102L519 127L558 200H501L465 133H425V200H375Z M425 42V92H488L497 83V51L488 42Z M575 0H625V200H575Z M650 0H807V42H700V79H793V120H700V158H807V200H650Z M830 0H880V157H990V200H830Z')
- let raf=0,playing=false,poster=true,time=0,silent=false,epoch=0,token=0
+ let poster=true,time=0
  const clamp=x=>Math.min(1,Math.max(0,x))
  const ease=x=>{x=clamp(x);return x*x*(3-2*x)}
  function photo(i,x,y,w,h,z=1){
@@ -347,7 +340,7 @@ const overture=(()=>{
   quote.style.top=(mid+size*139)/h*100+'%'
   edition.style.opacity=poster?1:ease((t-11.55)/.8)
   quote.style.opacity=poster?1:ease((t-12.1)/1)
-  progress.style.transform='scaleX('+time/15+')'
+
   // Track backwards through the counter of the R. All planes share one lens.
   const pull=poster?1:ease((t-7.06)/4.9)
   const metal=poster?.32:ease((t-11.65)/1.55)
@@ -474,84 +467,62 @@ const overture=(()=>{
   ctx.restore()
  }
  function resize(){
-  if(layer.hidden)return
+  if(layer.hidden){canvas.width=1;return}
   const r=Math.min(2,1800/Math.max(innerWidth,innerHeight),devicePixelRatio)
   canvas.width=Math.round(layer.clientWidth*r);canvas.height=Math.round(layer.clientHeight*r)
   renderReel()
  }
  function words(){
-  play.textContent=poster?(introEnglish?'▶  Play intro  ·  00:15':'▶  Putar intro  ·  00:15'):playing?(introEnglish?'Ⅱ Pause':'Ⅱ Jeda'):(introEnglish?'▶ Resume':'▶ Lanjutkan')
-  mute.hidden=poster||silent
-  mute.textContent=score.muted?(introEnglish?'Sound on':'Suara on'):(introEnglish?'Mute':'Bisukan')
+  play.textContent=introEnglish?'▶  Play film  ·  01:02':'▶  Putar film  ·  01:02'
   next.textContent='Menu →'
  }
- function stop(){
-  token++;playing=false;cancelAnimationFrame(raf);score.pause();words()
- }
  function close(){
-  if(layer.hidden)return
-  stop();layer.hidden=true;opening.classList.remove('showReel')
+  layer.hidden=true;opening.classList.remove('showReel')
   canvas.width=1;canvas.height=1
  }
- function finish(){close();endMovie()}
- function tick(){
-  if(!playing)return
-  time=silent?(performance.now()-epoch)/1000:score.currentTime
-  if(time>=15)return finish()
-  score.volume=.76*clamp((15-time)/1.3)
-  renderReel()
-  raf=requestAnimationFrame(tick)
- }
- function begin(){
-  if(playing)return stop()
-  const id=++token
-  poster=false;playing=true
-  layer.classList.add('running')
-  function fallback(){
-   if(id!==token||silent)return
-   score.pause();silent=true;epoch=performance.now()-time*1000;words()
+ function paint(seconds){
+  time=seconds
+  layer.hidden=time>=lead
+  if(!layer.hidden){
+   if(canvas.width<=1)resize()
+   else renderReel()
   }
-  if(!silent){
-   score.currentTime=time
-   score.play().catch(fallback)
-   setTimeout(()=>{if(id===token&&score.readyState<2)fallback()},3500)
-  }else epoch=performance.now()-time*1000
-  words();tick()
+ }
+ function start(){
+  poster=false
+  layer.querySelector('.azDeck').hidden=true
+  layer.hidden=false
+  resize()
  }
  function show(){
-  prologue.hidden=true;slate.hidden=true
+  prologue.hidden=true
   opening.removeAttribute('aria-labelledby')
-  opening.setAttribute('aria-label','AZRIEL · This is my glorious purpose.')
+  opening.setAttribute('aria-label','AZRIEL × MEGABIT 9.0')
   opening.classList.add('showReel')
-  layer.hidden=false;layer.classList.remove('running')
-  poster=true;time=0;silent=false
+  layer.hidden=false;layer.querySelector('.azDeck').hidden=false
+  poster=true;time=0
   if(!images.length)names.forEach(name=>{
    const img=new Image()
-   images.push(img);img.onload=()=>{if(!playing)renderReel()}
+   images.push(img);img.onload=()=>{if(!rolling)renderReel()}
    img.src='assets/'+name+'.jpg'
   })
   score.preload='auto'
   words();resize();play.focus({preventScroll:true})
  }
- play.onclick=begin
- mute.onclick=()=>{score.muted=!score.muted;words()}
- next.onclick=finish
+ play.onclick=startMovie
+ next.onclick=endMovie
  languages.addEventListener('click',words)
  addEventListener('resize',resize)
- addEventListener('pagehide',()=>{if(playing)stop()})
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop()})
- return {show,close}
+ return {show,close,paint,start}
 })()
-prologue.insertAdjacentHTML('beforeend','<button class="previewIntro">↻ AZRIEL</button>')
-prologue.lastElementChild.onclick=overture.show
 function showOpening(){
  if(opening.open)return
  closing=false
  opening.classList.remove('leaving')
  setTitleLanguage(en)
- trailer.hidden=true;scene.hidden=true;prologue.hidden=true;slate.hidden=false
+ trailer.hidden=true;scene.hidden=true;prologue.hidden=true
  opening.removeAttribute('aria-label')
- opening.setAttribute('aria-labelledby','slateName')
+
  labels()
  opening.classList.remove('hasMovie')
  opening.showModal()
@@ -564,7 +535,7 @@ function leave(immediate){
  overture.close()
  halt();active=false
  opened=true
- try{sessionStorage.setItem('az-timelines-2','seen')}catch{}
+ try{sessionStorage.setItem('az-film-3','seen')}catch{}
  const finish=()=>{
   cancelAnimationFrame(frame)
   if(location.hash==='#intro')history.replaceState(null,'',location.pathname+location.search)
@@ -593,7 +564,7 @@ addEventListener('resize',landscape)
 reduced.addEventListener('change',landscape)
 replay.onclick=showOpening
 let opened=false
-try{opened=sessionStorage.getItem('az-timelines-2')==='seen'}catch{}
+try{opened=sessionStorage.getItem('az-film-3')==='seen'}catch{}
 if(location.hash==='#intro'||(!opened&&(!location.hash||location.hash==='#beranda')))showOpening()
 addEventListener('hashchange',()=>{if(location.hash==='#intro')showOpening()})
 
