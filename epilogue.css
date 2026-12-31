@@ -1,0 +1,72 @@
+.opening:has(.prologue:not([hidden])){background:#010605}
+.opening:has(.prologue:not([hidden])) canvas{opacity:.59}
+.prologue,.endQuote,.endName{position:relative;text-align:center;color:#fff6dc;width:min(100%,980px);padding:12px 18px}
+.prologue{max-height:calc(100dvh - 170px);overflow:auto;background:radial-gradient(ellipse,#010705e6,transparent 72%)}
+.prologue small,.endQuote small,.prologue cite,.endQuote cite{display:block;font:700 clamp(9px,1.1vw,13px) Jakarta,sans-serif;letter-spacing:.27em;color:#e7c578}
+.prologue cite,.endQuote cite{letter-spacing:.19em;color:#c6d9ce;font-size:11px}
+.prologue blockquote,.endQuote blockquote{font:400 clamp(20px,min(3.1vw,4.45dvh),46px)/1.33 Georgia,serif;letter-spacing:-.025em;text-shadow:0 2px 16px black;margin:clamp(16px,3dvh,38px) auto}
+.prologue blockquote span,.endQuote blockquote span{display:block}
+.prologue blockquote strong,.endQuote blockquote strong{display:block;font:italic 1.52em/1.15 Georgia,serif;color:#ffe2a0;margin-top:.22em}
+.destinies,.endActions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:clamp(22px,5dvh,70px) auto 10px}
+.destinies button,.endActions button,.endLink,.exitDestiny,.posterLobby button{border:1px solid #d6b76a91;color:#ffecbf;background:#041b15dc;border-radius:30px;padding:12px 22px;font:700 14px Jakarta,sans-serif}
+.destinies button:first-child,.endActions .advance,.destinies button:hover,.endLink:hover{color:#12221a;background:var(--metal)}
+.previewIntro{border:none;background:transparent;font-size:13px;padding:10px 18px;color:#efdeb7}
+.destiny[open]{position:fixed;inset:0;width:100vw;height:100dvh;max-height:none;max-width:none;border:0;margin:0;padding:48px 0 88px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 38%,#05372a,#010806 66%);isolation:isolate;overflow:auto}
+.destiny:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#ffe19a90 1px,transparent 1.4px) 10px 21px/87px 117px,radial-gradient(#a2f6cd77 .8px,transparent 1.3px) 3px 0/47px 79px;mask-image:radial-gradient(ellipse,#0003,#000)}
+.exitDestiny{position:fixed;top:12px;right:18px;padding:0;width:40px;height:40px;font-size:24px;z-index:1}
+.endActions{position:fixed;bottom:18px;left:0;right:0;margin:0}
+.lifeTree svg{height:min(54dvh,56vw);width:100%;overflow:visible;filter:drop-shadow(0 0 6px #10ef9f9e)}
+.endName h2{font:500 clamp(20px,3.5vw,54px)/1.25 Georgia,serif;color:#ffe29a;letter-spacing:.08em;text-transform:uppercase;margin:0}
+.endName p{font:italic clamp(18px,2.2vw,32px) Georgia,serif;margin:12px 0}
+.treeFoot{flex-wrap:wrap}.endLink{font-size:13px;padding:8px 14px}
+.threads svg{transition:transform .26s ease-out}
+.threads:hover:before{background:radial-gradient(circle 150px at var(--beamX) var(--beamY),var(--silk),transparent);opacity:.21}
+.azPortal{pointer-events:none;position:fixed;inset:0;z-index:120;background:radial-gradient(circle closest-side,transparent 65%,var(--silk) 72%,var(--gold) 74%,transparent 90%)}
+.gate:after{content:"";position:absolute;inset:0;background:var(--silk);clip-path:polygon(0 1%,44% 49%,38% 31%,51% 48%,97% 0,52% 50%,100% 100%,51% 52%,28% 100%,49% 51%)}
+.aurora{--silk:#a0feef;--velvet:#2e195b;--hall:#120b23;--gold:#c4f9fb;--metal:linear-gradient(110deg,#a78cef,#adffef,#cfbaff)}
+.lightSite :is(.halo,#dust,.gate,.threads .spark,.aurora:before){display:none}
+.lightSite :is(.lifeTree svg,.threads svg,.stage:before){filter:none}
+.lightSite .stage:before{opacity:.18}
+.lightMode{margin:6px}.recentWork{display:grid;gap:10px;margin:24px auto;font-size:14px;overflow-wrap:anywhere}.recentWork a{color:var(--gold)}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.quiet) :is(.prologue,.endQuote) blockquote>*{animation:revealLine .95s both}
+ html:not(.quiet) :is(.prologue,.endQuote) blockquote>:nth-child(2){animation-delay:.75s}
+ html:not(.quiet) :is(.prologue,.endQuote) blockquote>:nth-child(3){animation-delay:1.55s}
+ html:not(.quiet) :is(.prologue,.endQuote) blockquote>:nth-child(4){animation-delay:2.6s}
+ html:not(.quiet) .prologue blockquote strong{animation-delay:3.8s}
+ html:not(.quiet) .lifeTree path{stroke-dasharray:1;animation:weave .8s var(--d) both}
+ html:not(.quiet) .lifeTree g+g{animation:revealLine 1s 1.7s both}
+ html:not(.quiet) .endName h2{animation:revealLine 1.4s 2.2s both}
+ html:not(.quiet) .endName p{animation:revealLine 1.4s 3.1s both}
+}
+@keyframes weave{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes revealLine{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@media(max-width:620px){
+ .destinies{gap:6px}.destinies button{font-size:12px;padding:11px 10px}
+ .prologue{padding:10px 8px;max-height:calc(100dvh - 132px)}
+ .endActions button{font-size:12px;padding:10px 14px}
+ .lifeTree svg{height:71vw}
+ .treeFoot{justify-content:center}
+}
+@media(max-height:520px){
+ .prologue{max-height:calc(100dvh - 82px);padding:4px;margin-top:20px}
+ .prologue blockquote,.endQuote blockquote{font-size:16px;margin:6px 0}
+ .destinies{margin:10px 0 0}.destinies button,.endActions button{padding:7px 14px}
+ .lifeTree svg{height:35dvh}.endName h2{font-size:20px}.endName p{margin:4px 0;font-size:17px}
+ .endActions{bottom:8px}.endName{padding:0}
+}
+
+.posterLobby{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:54px 0 0}
+.posterLobby h3{grid-column:1/-1;font:38px Comic;color:var(--gold);margin:0}
+.posterLobby button{position:relative;padding:0;overflow:hidden;border-radius:8px;text-align:left;transition:transform .25s}
+.posterLobby button:hover{transform:translateY(-5px)}
+.posterLobby img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.posterLobby span{position:absolute;inset:auto 0 0;padding:66px 12px 16px;background:linear-gradient(transparent,#010806 88%);font:clamp(18px,2.1vw,30px) Comic;letter-spacing:1px}
+@media(max-width:700px){.posterLobby{grid-template-columns:repeat(2,1fr)}}
+.cinema .countIn{position:absolute;inset:0;display:grid;place-items:center;background:#020b09c9;font:italic 15vh Georgia;color:#ffde91;z-index:2;pointer-events:none}
+.cinema .countIn:before{content:"";position:absolute;width:24vh;height:24vh;border:3px double var(--gold);border-radius:50%}
+.cinema .photoLine{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);max-width:95%;width:max-content;background:#000b;color:white;padding:6px 14px;font-size:clamp(12px,1.3vw,18px);text-align:center;border-radius:5px}
+.finalShot .photoLine,.cinema:not(.rolling) .photoLine{display:none}
+
+.prologue blockquote,.endQuote blockquote{overflow-wrap:break-word}
+@media(max-width:420px){.prologue blockquote{font-size:clamp(16px,4.6vw,19px)}.prologue cite{font-size:9px}.destinies button{padding:10px 8px;font-size:11px}}

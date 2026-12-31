@@ -103,7 +103,7 @@
   last=now
   buttons[current].style.setProperty('--played',Math.min(100,elapsed/duration*100)+'%')
   if(elapsed>=duration){
-   if(current===count-1)run(false)
+   if(current===count-1){run(false);theater.close();document.dispatchEvent(new Event('az-finale'))}
    else show(current+1)
   }
  }
@@ -120,7 +120,10 @@
  q('.exitShow').onclick=()=>theater.close()
  q('.runShot').onclick=()=>run(!running)
  q('.prevShot').onclick=()=>show(current-1)
- q('.nextShot').onclick=()=>show(current+1)
+ q('.nextShot').onclick=()=>{
+  if(current===count-1){run(false);theater.close();document.dispatchEvent(new Event('az-finale'))}
+  else show(current+1)
+ }
  theater.onclose=()=>run(false)
  theater.onkeydown=e=>{
   if(e.key==='ArrowRight')show(current+1)

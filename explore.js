@@ -21,6 +21,7 @@ search.setAttribute('aria-label',search.placeholder)
 const results=menuBody.querySelector('.results')
 const modes=menuBody.querySelector('.modes')
 const choices=[
+ ['index.html#finale',tr('Tonton epilog','Watch epilogue'),'loki hope ending credits'],
  ['index.html#stories',tr('Pohon cerita','Story tree'),'multiverse timeline bioskop az cinema'],
  ['index.html#world','Explore Mode','islands map pulau peta 3d'],
  ['kontak.html#guestbook',tr('Buku tamu','Guestbook'),'message pesan'],
@@ -231,7 +232,7 @@ if($('#kontak')){
  function play(){
   animation?.cancel()
   animation=roll.animate([{transform:'translateY(78dvh)'},{transform:'translateY(0)'}],{duration:13000,fill:'forwards'})
-  animation.onfinish=label
+  animation.onfinish=()=>{label();if(end.open){end.close();document.dispatchEvent(new Event('az-finale'))}}
   label()
  }
  pause.onclick=()=>{

@@ -3,6 +3,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Azriel Raihan Eldova Hartoto</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Azriel Raihan Eldova Hartoto">
+<meta property="og:description" content="One Person. Infinite Stories. · Web development, design & campus leadership.">
+<meta property="og:url" content="https://xinsoo12.github.io/azriel-portfolio/recruiter.html">
+<meta property="og:image" content="https://xinsoo12.github.io/azriel-portfolio/assets/teaser.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <script src="language.js"></script>
 <style>
 @font-face{font-family:Jakarta;src:url(assets/body.woff2)}
@@ -33,7 +39,7 @@ document.querySelector('main').innerHTML=`
 <button onclick="window.print()">${tr('Cetak','Print')}</button></nav>
 <header><img src="assets/azriel.png" alt="Azriel"><div><h1>Azriel Raihan Eldova Hartoto</h1>
 ${tr('S1 Teknologi Informasi · Fakultas Informatika','BSc Information Technology · School of Computing')}<br>Telkom University · 2024–2028 ${tr('(perkiraan)','(expected)')}</div></header>
-<address><a href="mailto:rebbel1210@gmail.com">rebbel1210@gmail.com</a><a href="https://wa.me/6281317968775">+62 813 1796 8775</a><a href="https://github.com/xinsoo12">GitHub</a><a href="https://www.linkedin.com/in/azriel-eldova">LinkedIn</a></address>
+<address><a href="mailto:rebbel1210@gmail.com">rebbel1210@gmail.com</a><a href="https://github.com/xinsoo12">GitHub</a><a href="https://www.linkedin.com/in/azriel-eldova">LinkedIn</a></address>
 <h2>${tr('Profil','Profile')}</h2>
 <p>${tr('Saya mengembangkan aplikasi web dan tertarik pada keamanan sistem. Dalam dua proyek tim, saya mengerjakan alur persetujuan magang, autentikasi pengguna, dan akses admin.','I build web applications and take an interest in system security. Across two team projects, I worked on internship approvals, authentication and administrator access.')}</p>
 <b>Next.js · Laravel · Java · Python · PostgreSQL · MySQL · REST API · JDBC</b>
@@ -49,6 +55,15 @@ ${tr('S1 Teknologi Informasi · Fakultas Informatika','BSc Information Technolog
 <p>${tr('Saya merancang alur penyambutan, mengarahkan pembawa acara dan pemateri, serta memimpin evaluasi.','I planned welcome sessions, briefed hosts and speakers, and led the post-event review.')}</p>
 <h2>Samsung Innovation Campus · 2026</h2>
 <a href="assets/120.pdf">Python Programming · 96/100</a> &nbsp; · &nbsp; <a href="assets/165.pdf">Internet of Things · 81/100</a>`
+const jump=document.createElement('nav')
+const sections=[...document.querySelectorAll('main h2')]
+for(const [i,section] of sections.entries()){
+ section.id='section-'+i
+ const a=document.createElement('a')
+ a.href='#'+section.id;a.textContent=section.textContent
+ jump.append(a)
+}
+sections[0].before(jump)
 </script>
 </html>
 

@@ -125,9 +125,17 @@ function landscape(){
     pen.globalAlpha=.55+.42*Math.sin(t+x)
     pen.beginPath();pen.arc(x+9*Math.sin(t*.45+y),((y-t*8*r)%h+h)%h,r,0,Math.PI*2);pen.fill()
    }
+   for(let i=0;i<28;i++){
+    const x=(i%2?w:0)+(i%2?-1:1)*w*(.03+(i*13%29)/110)
+    const y=h*((i*83%101)/101)+Math.sin(t*.6+i)*14
+    pen.lineWidth=.65;pen.globalAlpha=.18+.1*Math.cos(i+t)
+    pen.strokeStyle=i%3?'#53ffd2':'#ffda88';pen.beginPath()
+    pen.moveTo(x,y);pen.quadraticCurveTo((x+w*.5)/2,y+35*Math.sin(i),w*.5,h*.48)
+    pen.stroke()
+   }
    pen.restore();last=now
   }
-  if(!reduced.matches)frame=requestAnimationFrame(render)
+  if(!reduced.matches&&!root.classList.contains('quiet'))frame=requestAnimationFrame(render)
  }
  render(start)
 }
@@ -168,13 +176,40 @@ function startMovie(){
  labels()
  movie.play().catch(err=>{if(err.name!=='NotAllowedError'&&err.name!=='AbortError')endMovie()})
 }
+const prologue=document.createElement('section')
+prologue.className='prologue'
+prologue.innerHTML=`<small>AZ CINEMA &nbsp; ✦ &nbsp; PROLOGUE</small>
+<blockquote lang="en"><span>Burn it down, easy.</span> <span>Annihilating it, easy.</span>
+<span>Razing things to the ground is easy.</span>
+<span>Trying to fix what’s broken is hard.</span>
+<strong>Hope is hard.</strong></blockquote>
+<cite>LOKI &nbsp; / &nbsp; HEART OF THE TVA</cite>
+<div class="destinies"><button>▶ &nbsp; Cinema</button><button>✧ &nbsp; Explore</button><button>▤ &nbsp; Professional</button></div>
+<button class="previewIntro">Trailer &nbsp; ▷</button>`
+opening.append(prologue)
+const [cinemaWay,worldWay,cvWay]=prologue.querySelectorAll('.destinies button')
+function chooseWay(page,hash){
+ const target=new URL(page,location.href)
+ target.search=url.search;target.searchParams.set('lang',opening.lang)
+ target.hash=hash
+ try{sessionStorage.setItem('az-opening-stories-1','seen')}catch{}
+ if(page==='index.html'&&opening.lang===root.lang&&document.querySelector('.studioPlay')){
+  leave(true)
+  if(hash==='world')document.querySelector('#world').scrollIntoView()
+  else document.querySelector('.studioPlay').click()
+ }else location.assign(target.href)
+}
+cinemaWay.onclick=()=>chooseWay('index.html','screening')
+worldWay.onclick=()=>chooseWay('index.html','world')
+cvWay.onclick=()=>chooseWay('recruiter.html','')
+prologue.querySelector('.previewIntro').onclick=()=>{prologue.hidden=true;startMovie()}
 function showOpening(){
  if(opening.open)return
  closing=false
  opening.classList.remove('leaving')
  setTitleLanguage(en)
- if(!reduced.matches||opened||location.hash==="#intro")startMovie()
- else endMovie()
+ trailer.hidden=true;scene.hidden=true;prologue.hidden=false
+ opening.classList.remove('hasMovie')
  opening.showModal()
  landscape()
 }
@@ -183,7 +218,7 @@ function leave(immediate){
  closing=true
  movie.pause()
  opened=true
- try{sessionStorage.setItem('az-opening-v3','seen')}catch{}
+ try{sessionStorage.setItem('az-opening-stories-1','seen')}catch{}
  const finish=()=>{
   cancelAnimationFrame(frame)
   if(location.hash==='#intro')history.replaceState(null,'',location.pathname+location.search)
@@ -212,7 +247,7 @@ addEventListener('resize',landscape)
 reduced.addEventListener('change',landscape)
 replay.onclick=showOpening
 let opened=false
-try{opened=sessionStorage.getItem('az-opening-v3')==='seen'}catch{}
+try{opened=sessionStorage.getItem('az-opening-stories-1')==='seen'}catch{}
 if(location.hash==='#intro'||(!opened&&(!location.hash||location.hash==='#beranda')))showOpening()
 addEventListener('hashchange',()=>{if(location.hash==='#intro')showOpening()})
 

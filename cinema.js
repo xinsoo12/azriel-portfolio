@@ -159,6 +159,11 @@ if($('#galeri')){
   const n=Math.max(0,Math.min(total-1,cuts.findLastIndex(c=>c<=t)))
   if(index!==n){internal=true;select(n);internal=false}
  }
+ const countdown=document.createElement('div')
+ countdown.className='countIn';countdown.hidden=true
+ const sub=document.createElement('div')
+ sub.className='photoLine';sub.hidden=true
+ stage.append(countdown,sub)
  function finish(){
   position=length;clock();setPlaying(false)
   screen.classList.add('finalShot')
@@ -166,17 +171,21 @@ if($('#galeri')){
   card.getAnimations().forEach(a=>a.cancel())
   card.firstChild.textContent='AZ CINEMA  /  2026'
   card.lastChild.textContent=tr('Terima kasih sudah menonton','Thank you for watching')
+  if(screen.open){screen.close();document.dispatchEvent(new Event('az-finale'))}
  }
  function tick(){
   if(!playing)return
   position=blocked?(performance.now()-elapsedStart)/1000:track.currentTime
   if(position>=length||track.ended){finish();return}
+  countdown.hidden=position>=3||lowMotion()
+  if(!countdown.hidden)countdown.textContent=Math.max(1,3-Math.floor(position))
   frameAt(position);clock()
   raf=requestAnimationFrame(tick)
  }
  function setPlaying(on){
   cancelAnimationFrame(raf)
   playing=on
+  if(!on)countdown.hidden=true
   if(on&&position>=length){select(0);jump(0)}
   play.textContent=on?tr('Ⅱ Jeda','Ⅱ Pause'):tr('▶ Putar','▶ Play')
   screen.classList.toggle('rolling',on)
@@ -199,9 +208,11 @@ if($('#galeri')){
   card.firstChild.textContent='AZ CINEMA   ✦   '+tr('BAB ','CHAPTER ')+pad(chapter+1)
   card.lastChild.textContent=index===0?tr('Di balik acara','Behind the scenes'):name
   card.hidden=first!==index
+  sub.hidden=first===index
+  sub.textContent=image.alt
   if(!card.hidden&&!lowMotion()){
    card.getAnimations().forEach(a=>a.cancel())
-   card.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,offset:.15},{opacity:1,offset:.74},{opacity:0}],{duration:3400,fill:'forwards'})
+   card.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,offset:.15},{opacity:1,offset:.74},{opacity:0}],{duration:index===0?2350:3400,delay:index===0?3000:0,fill:'both'})
   }
   seek.setAttribute('aria-valuetext',pad(index+1)+tr(' dari ',' of ')+total+' · '+image.alt)
   stage.style.setProperty('--still','url("'+image.getAttribute('src')+'")')
