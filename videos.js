@@ -1,8 +1,8 @@
 // The clip sources are assigned only after the visitor requests playback.
 const films=[
  {id:'film1',duration:'03:54',name:tr('Film dokumentasi','Aftermovie')},
- {id:'film2',duration:'05:22',name:tr('Cerita kampus','Campus stories')},
- {id:'film3',duration:'00:55',name:tr('Kilas balik','Highlights')}
+ {id:'film2',duration:'05:22',name:'PROXIMITY'},
+ {id:'film3',duration:'00:55',name:'MEGABIT 9.0'}
 ]
 const galleryHeading=$('.filmHeading')
 const formats=document.createElement('div')
