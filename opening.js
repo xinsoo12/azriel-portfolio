@@ -117,7 +117,7 @@ function landscape(){
  let last=-100
  function render(now){
   const t=(now-start)/1000
-  if(now-last>32){
+  if(!document.hidden&&(!opening.classList.contains("hasMovie")||last<0)&&now-last>32){
    pen.drawImage(backdrop,0,0)
    pen.save();pen.scale(ratio,ratio)
    pen.fillStyle='#ffdb89';pen.shadowColor='#ffd265';pen.shadowBlur=6
@@ -468,7 +468,7 @@ const overture=(()=>{
  }
  function resize(){
   if(layer.hidden){canvas.width=1;return}
-  const r=Math.min(2,1800/Math.max(innerWidth,innerHeight),devicePixelRatio)
+  const r=Math.min(innerWidth<720?1.45:1.8,1580/Math.max(innerWidth,innerHeight),devicePixelRatio)
   canvas.width=Math.round(layer.clientWidth*r);canvas.height=Math.round(layer.clientHeight*r)
   renderReel()
  }
@@ -501,12 +501,13 @@ const overture=(()=>{
   opening.classList.add('showReel')
   layer.hidden=false;layer.querySelector('.azDeck').hidden=false
   poster=true;time=0
-  if(!images.length)names.forEach(name=>{
+  if(!images.length)names.forEach((name,i)=>{
    const img=new Image()
+   img.decoding='async';img.fetchPriority=[0,2,3,5,7,10,11].includes(i)?'auto':'low'
    images.push(img);img.onload=()=>{if(!rolling)renderReel()}
    img.src='assets/'+name+'.jpg'
   })
-  score.preload='auto'
+  score.preload='metadata'
   words();resize();play.focus({preventScroll:true})
  }
  play.onclick=startMovie

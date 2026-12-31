@@ -37,24 +37,28 @@
  finale.setAttribute('aria-label',tr('Epilog','Epilogue'))
  document.body.append(finale)
  const q=s=>finale.querySelector(s)
- let alarm
- function phase(end){
+ const after=create('div','azAfter','<small>AZ CINEMA &nbsp; ✦ &nbsp; AFTER CREDITS</small><p lang="en">Azriel will return.</p>')
+ q('.endActions').before(after)
+ let alarm,step=0
+ function phase(n){
+  step=n
   clearTimeout(alarm)
-  q('.endQuote').hidden=end
-  q('.endName').hidden=!end
-  q('.advance').textContent=end?tr('↻ Ulangi','↻ Replay'):tr('Lanjut →','Continue →')
-  if(!end&&!still())alarm=setTimeout(()=>phase(true),7600)
+  q('.endQuote').hidden=n!==0
+  q('.endName').hidden=n!==1
+  after.hidden=n!==2
+  q('.advance').textContent=n===2?tr('↻ Ulangi','↻ Replay'):n===1?tr('Setelah kredit →','After credits →'):tr('Lanjut →','Continue →')
+  if(n<2&&!still())alarm=setTimeout(()=>phase(n+1),n?6800:7600)
  }
  function openFinale(){
   if(finale.open)return
   if(!q('.lifeTree').firstChild)q('.lifeTree').innerHTML=tree()
-  phase(false);finale.showModal()
+  phase(0);finale.showModal()
  }
  finale.onclose=()=>{
   clearTimeout(alarm)
   if(location.hash==='#finale')history.replaceState(null,'',location.pathname+location.search)
  }
- q('.advance').onclick=()=>phase(q('.endName').hidden)
+ q('.advance').onclick=()=>phase((step+1)%3)
  q('.exitDestiny').onclick=()=>finale.close()
  q('.backHome').onclick=()=>{finale.close();location.assign('index.html'+url.search+'#home')}
  document.addEventListener('az-finale',openFinale)

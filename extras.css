@@ -1,0 +1,54 @@
+/* Cinema extensions */
+.destiny [hidden]{display:none!important}
+.azAfter{text-align:center;padding:20px;color:#ffeabb}
+.azAfter small,.azCopy small,.azBts>small,.azRelics>small{font:700 11px/1.5 Jakarta,sans-serif;letter-spacing:.2em;color:#edc47f}
+.azAfter p{font:italic clamp(34px,7vw,98px)/1.15 Georgia,serif;letter-spacing:-.045em;margin:24px auto}
+.azTrack{display:grid;grid-template-columns:40% 1fr;color:#fff5de;background:radial-gradient(ellipse at right top,#114238,transparent 75%),#041411;border:1px solid #d1ae655e;border-radius:18px;overflow:hidden;isolation:isolate}
+#journey{margin-block:52px;padding:0}
+.azStill{position:relative;min-height:330px;background:#091c19}
+.azStill img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.azStill:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#00110efe,transparent 60%)}
+.azStill b{position:absolute;bottom:8px;left:24px;z-index:1;font:italic clamp(56px,8vw,116px)/1 Georgia;color:#fff1c8}
+.azCopy{padding:clamp(22px,4vw,54px);align-self:center}
+.azCopy h3,.azBts h3{font:400 clamp(28px,3.3vw,46px)/1.12 Georgia,serif;letter-spacing:-.035em;color:#ffe6ad;margin:12px 0}
+.azCopy p,.pad .azNote p{font:500 15px/1.75 Jakarta,sans-serif;color:#e6ede6;margin:14px 0 18px}
+.azCopy a,.azNote summary{font:700 14px Jakarta,sans-serif;color:#f7d692}
+.azDates{display:flex;gap:14px;margin:19px 0 22px;background:linear-gradient(#a18852,#a18852) left center/90% 1px no-repeat;width:fit-content}
+.azDates button,.azVariant .azExit{background:#08221d;color:#ffe8ba;border:1px solid #c8ac68a6;border-radius:30px;padding:9px 16px;font:700 14px Jakarta}
+.azDates button[aria-pressed=true],.azDates button:hover{background:#ffde99;color:#0b1914}
+dialog.azVariant[open]{position:fixed;inset:0;display:block;margin:auto;padding:0;width:min(92vw,920px);height:fit-content;max-height:90dvh;overflow:auto;background:#080d15;border:none;border-radius:18px;color:#fff}
+.azVariant::backdrop{background:#030413e8}
+.azVariant .azExit{position:absolute;right:12px;top:12px;z-index:4;font-size:22px}
+.azVariant .azTrack{background:radial-gradient(ellipse at top right,#452867,#0b0814)}
+.azBts{margin-top:52px;padding:24px 0;border-block:1px solid #d6b57169}
+.azBts>div{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.azBts button{padding:0;overflow:hidden;border:1px solid #d1b46869;border-radius:10px;background:#051a16;color:#ffedc6;text-align:left}
+.azBts img{display:block;width:100%;aspect-ratio:1.6;object-fit:cover}
+.azBts span{display:block;padding:12px;font:600 13px/1.4 Jakarta}
+.azBts button:hover{border-color:#ffdb83}
+.pad details.azNote{margin-top:18px;padding:16px;border:1px solid #ba9b59aa;border-radius:12px;background:#061b18;color:#fff6da}
+.pad details.azNote summary{color:#ffde95;line-height:1.5}
+.azRelics{margin:20px auto;text-align:center;width:min(620px,100%)}
+.azRelics>div{display:flex;gap:10px;margin-top:14px}
+.azRelics button{flex:1;display:grid;justify-items:center;gap:6px;padding:16px 4px;background:radial-gradient(ellipse at top,#155347,#031512);color:#fff2d3;border:1px solid #b0a57270;border-radius:12px;font:700 13px Jakarta}
+.azRelics button[aria-pressed=true]{border-color:#ffda85;box-shadow:inset 0 0 30px #e7b24529}
+.azRelics i{display:grid;place-items:center;width:60px;height:60px;font:36px/1 Georgia;color:#fff3c9;border:1px solid #f8d78c;border-radius:50%;box-shadow:inset 0 0 12px #fdc66060,0 0 14px #ffd56230}
+.azRelics strong{font:28px Georgia;color:#f8d78c}
+.azRelics strong small{font-size:14px}
+@media(max-width:680px){
+ .azTrack{grid-template-columns:1fr}
+ .azStill{min-height:185px}
+ .azBts>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .azBts span{padding:9px;font-size:12px}
+ .azDates button{padding:9px 13px}
+ .azCopy{padding:20px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.quiet) .azAfter{animation:azReturn 1.7s both}
+ html:not(.quiet) body .gate{position:fixed;inset:0;z-index:2147483600;pointer-events:none;opacity:1;transform:none;background:radial-gradient(circle at var(--gx) var(--gy),#030f0e 8%,#145342 35%,#ffe6aa 40%,#043125 42%,#03110e 57%);animation:azPass .48s cubic-bezier(.62,.01,.34,1) both}
+ html:not(.quiet) body .gate:before,html:not(.quiet) body .gate:after{display:none}
+ html:not(.quiet) .azRelics button[aria-pressed=true] i{animation:azTurn .7s ease-out}
+}
+@keyframes azPass{from{clip-path:circle(0 at var(--gx) var(--gy));background-size:100% 100%}to{clip-path:circle(150vmax at var(--gx) var(--gy));background-size:350% 350%}}
+@keyframes azTurn{from{transform:perspective(350px) rotateY(-155deg)}to{transform:perspective(350px) rotateY(0)}}
+@keyframes azReturn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}

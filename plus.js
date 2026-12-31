@@ -53,6 +53,7 @@ logo.addEventListener('click',e=>{
   alternate=!alternate
   theme()
   history.replaceState(null,'',url)
+  document.dispatchEvent(new Event('az-variant'))
   const notice=document.createElement('div')
   notice.className='notice'
   notice.role='status'
@@ -72,7 +73,10 @@ document.addEventListener('click',e=>{
  }
  if($('.gate'))return
  document.body.insertAdjacentHTML('beforeend','<div class="gate" aria-hidden="true"></div>')
- setTimeout(()=>location.assign(a.href),310)
+ const gate=$('.gate')
+ gate.style.setProperty('--gx',(e.clientX||innerWidth/2)+'px')
+ gate.style.setProperty('--gy',(e.clientY||innerHeight/2)+'px')
+ setTimeout(()=>location.assign(a.href),465)
 })
 addEventListener('pageshow',()=>$('.gate')?.remove())
 if(motion.matches){

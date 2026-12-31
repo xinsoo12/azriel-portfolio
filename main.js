@@ -243,7 +243,7 @@ if($('#proyek')){
     ctx.beginPath();ctx.arc(sx,sy,1.25/z,0,2*Math.PI);ctx.fill()
    }
   }
-  if(!reduce.matches)frame=requestAnimationFrame(paint)
+  if(!reduce.matches&&!document.documentElement.classList.contains('quiet')&&!document.hidden&&!$('dialog[open]'))frame=requestAnimationFrame(paint)
  }
  function reset(){
   cancelAnimationFrame(frame)
@@ -254,6 +254,10 @@ if($('#proyek')){
  addEventListener('pointermove',e=>{tx=.5-e.clientX/innerWidth;ty=.5-e.clientY/innerHeight})
  addEventListener('resize',reset)
  reduce.addEventListener('change',reset)
+ document.addEventListener('visibilitychange',reset)
+ const dustWatch=new MutationObserver(reset)
+ dustWatch.observe(document.documentElement,{attributes:true,attributeFilter:['class']})
+ dustWatch.observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']})
  reset()
 }
 

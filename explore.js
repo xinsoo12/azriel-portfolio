@@ -21,6 +21,8 @@ search.setAttribute('aria-label',search.placeholder)
 const results=menuBody.querySelector('.results')
 const modes=menuBody.querySelector('.modes')
 const choices=[
+ ['index.html#journey',tr('Lini masa Azriel','Azriel’s timeline'),'tahun timeline perjalanan'],
+ ['galeri.html#behind',tr('Di balik layar','Behind the scenes'),'bts behind the scenes'],
  ['index.html#finale',tr('Tonton epilog','Watch epilogue'),'loki hope ending credits'],
  ['index.html#stories',tr('Pohon cerita','Story tree'),'multiverse timeline bioskop az cinema'],
  ['index.html#world','Explore Mode','islands map pulau peta 3d'],
