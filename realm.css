@@ -1,0 +1,81 @@
+/* The sky follows the visitor's local clock. Keep their chosen accent palette. */
+:root{--sky:#135543;--air:#47d6b4}
+:root[data-light=dawn]{--sky:#894e48;--air:#ffb979}
+:root[data-light=sunset]{--sky:#803660;--air:#ff8d58}
+:root[data-light=stars]{--sky:#192952;--air:#827dff}
+:root.aurora{--sky:#582a88;--air:#35ffe0}
+html:not(.quiet) #dust{background:radial-gradient(ellipse at 85% 12%,color-mix(in srgb,var(--sky) 62%,transparent),transparent 65%),radial-gradient(ellipse at 8% 70%,color-mix(in srgb,var(--air) 12%,transparent),transparent 55%)}
+html:not(.quiet) #beranda{background:radial-gradient(ellipse at 76% 43%,color-mix(in srgb,var(--sky) 79%,transparent),transparent 55%)}
+.aurora body:before{content:'';position:fixed;inset:-20%;pointer-events:none;z-index:2;mix-blend-mode:screen;background:repeating-linear-gradient(115deg,transparent 0 12%,#18ffc120 17%,#a443ff29 22%,transparent 26%);mask-image:linear-gradient(black,transparent 74%)}
+@media(prefers-reduced-motion:no-preference){.aurora:not(.quiet) body:before{animation:boreal 7s infinite alternate ease-in-out}}
+@keyframes boreal{to{transform:translateX(12%) skewX(16deg)}}
+.atlas{padding-block:clamp(32px,5vw,72px) 0}
+.intro .worldJump{display:inline-block;margin-right:18px;color:var(--gold)}
+.azTitle,.azNav,.ports,.flow div,.guest form div,.yearRail{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.azTitle{justify-content:space-between;margin-bottom:16px}
+.azTitle h2,.azTitle h3,.guest h3{margin:0}
+.azTitle h3,.guest h3{font:clamp(30px,4vw,48px) Comic;letter-spacing:1px;color:var(--gold)}
+.azTitle small,.guest p,.lab p{font-size:14px}
+.skybox,.pit,.room{position:relative;isolation:isolate;overflow:hidden;border:var(--edge);border-radius:20px;background:radial-gradient(ellipse at 50% 58%,var(--sky),#051919 75%);box-shadow:0 6px #020f0b,0 20px 40px #0004}
+.skybox:before,.skybox:after{content:'';position:absolute;z-index:-1;inset:0;background:linear-gradient(transparent 28%,var(--air));opacity:.18;clip-path:polygon(0 15%,12% 48%,22% 24%,37% 58%,54% 30%,74% 54%,90% 17%,100% 42%,100% 100%,0 100%)}
+.skybox:after{transform:scaleX(-1) translateY(15%);opacity:.14}
+.skybox canvas{display:block;width:100%;height:clamp(315px,42vw,500px);cursor:grab;touch-action:pan-y}
+.skybox canvas:focus-visible{outline:3px solid var(--gold);outline-offset:-6px}
+.azNav{padding:12px 8px 18px;gap:10px;flex-wrap:nowrap}
+.azBtn,.ports button,.azNav button,.azNav a{font:800 14px/1.4 Jakarta,sans-serif;border-radius:25px;padding:10px 16px;color:var(--gold);border:var(--edge);background:#051914;text-align:center}
+.azNav button{font-size:20px;width:46px;height:46px;padding:0;flex:none}
+.azNav a,.ports [aria-pressed=true],.azBtn[aria-pressed=true],.azBtn:hover,.ports button:hover,.azNav button:hover{background:var(--metal);color:#041712;box-shadow:0 3px #805922}
+.azNav a{min-width:min(220px,50vw);padding:12px}
+.ports{margin-top:24px;gap:8px}
+.lab,.hall{margin:0 auto 40px}
+.pit{height:clamp(220px,26vw,320px);background:radial-gradient(#ffedb125 1px,transparent 1.5px) 0 0/18px 18px,radial-gradient(ellipse at bottom,var(--sky),#011811)}
+.pit button.orb{position:absolute;left:0;top:0;display:grid;place-content:center;justify-items:center;font-weight:800;font-size:clamp(9px,1.6vw,11px);border-radius:50%;width:var(--orb);height:var(--orb);touch-action:none;cursor:grab;user-select:none;border:1px solid #fdf5be;padding:0;color:#fdf3c9;background:radial-gradient(circle at 30% 15%,#fff6,transparent 37%),radial-gradient(circle at 44% 31%,#277961,#05342c 62%,#021512 72%);box-shadow:inset 0 -3px 4px #ffe2a855,0 6px 9px #0006}
+.pit .orb[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--gold),0 0 16px #ffc95088}
+.pit .orb img{width:calc(var(--orb)*.38);height:calc(var(--orb)*.38);filter:brightness(0) invert(1)}
+.lab output,.flow output{display:block;margin:16px 0;font-size:14px;min-height:2em;color:var(--ivory)}
+#proyek button.laptop{touch-action:pan-y;cursor:grab;transform:rotateX(-11deg) rotateY(var(--turn));transform-origin:50% 63%;width:64%;overflow:visible}
+#proyek button.laptop:active,.skybox canvas:active,.pit button.orb:active{cursor:grabbing}
+.laptop img{backface-opacity:.58;transform:translateZ(1px)}
+.laptop .lid{position:absolute;inset:-2px;display:grid;place-items:center;border-radius:10px;border:2px solid #ebe3cb;background:linear-gradient(120deg,#354442,#acbbb4 52%,#455054);backface-opacity:.58;transform:translateZ(-4px) rotateY(180deg);color:#ffe6a8;font:44px Comic;text-shadow:0 3px 6px #0007}
+#proyek .laptop i{height:61%;transform:rotateX(82deg)}
+#proyek .cover{padding-top:44px;perspective:1250px}
+#proyek label{max-width:85%;vertical-align:middle}
+#proyek input{width:clamp(90px,12vw,180px)}
+#proyek .resetView{position:relative;z-index:3;margin:4px;font-size:12px;vertical-align:middle}
+.flow{margin:20px;padding:16px 0 0;border-top:var(--edge)}
+.flow div{justify-content:flex-start;gap:6px;margin-top:10px}
+.flow button{font-size:12px;padding:7px 12px}
+.yearRail{position:sticky;top:83px;z-index:5;margin:24px auto;width:fit-content;background:#031a16ee;padding:6px;border-radius:28px}
+#timeline{position:relative;border-left-color:#78643e}
+#timeline:before{content:'';position:absolute;top:0;left:-2px;width:2px;height:var(--progress,0);background:var(--gold);box-shadow:0 0 10px var(--gold)}
+#timeline .near{border-color:var(--gold);box-shadow:0 5px #725224,0 0 26px #efc26524}
+#timeline .near:before{transform:scale(1.4) rotate(45deg)}
+.room{height:clamp(235px,37vw,450px);--depth:min(33vw,400px);perspective:900px;touch-action:pan-y;background:radial-gradient(ellipse at top,var(--sky),#051410 80%)}
+.room:before{content:'';position:absolute;inset:72% -50% -90%;transform:rotateX(68deg);transform-origin:top;background:repeating-linear-gradient(90deg,#ffe6a522 0 2px,transparent 2px 100px),repeating-linear-gradient(#ffe6a51f 0 2px,#091d1b 2px 85px)}
+.walls{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(var(--depth)) rotateY(var(--view));transition:transform .8s cubic-bezier(.2,.75,.2,1)}
+.room .exhibit{position:absolute;left:50%;top:48%;height:80%;width:55%;padding:0;border:0;background:none;transform:rotateY(36deg) translateZ(calc(-1 * var(--depth))) translateX(-50%);transform-origin:0 50%;color:var(--gold)}
+.room .exhibit:last-child{transform:rotateY(-36deg) translateZ(calc(-1 * var(--depth))) translateX(-50%)}
+.room .exhibit:not([aria-pressed=true]){opacity:.58}
+.exhibit img{display:block;width:auto;max-width:100%;height:85%;object-fit:contain;margin:auto;border:6px ridge var(--gold);box-shadow:0 16px 30px #000a,0 0 45px #fdd67433}
+.exhibit b{display:inline-block;background:var(--metal);color:#062720;margin-top:12px;padding:3px 12px;font-size:13px}
+.guest{margin-top:48px;padding-top:30px;border-top:var(--edge);max-width:780px}
+.guest label,.guest a{font-weight:800;font-size:14px}
+.guest textarea{width:100%;display:block;margin:10px 0 16px;background:#041511;color:var(--ivory);border:var(--edge);border-radius:10px;font:inherit;padding:12px;resize:vertical}
+.guest form div{justify-content:flex-start;gap:18px}
+.guest a{color:var(--gold);text-decoration:underline}
+@media(max-width:880px){.yearRail{top:70px}}
+@media(max-width:740px){
+ .azTitle{gap:5px}.ports button,.yearRail button{font-size:12px;padding:8px 12px}
+ .azNav a{font-size:12px}.room{--depth:53vw}.room .exhibit{width:74%}
+ .intro .castLink{display:inline-block;font-size:13px}
+ .lab output{min-height:3.5em}
+ .exhibit b{font-size:11px}.exhibit img{height:auto;max-height:84%}
+ #proyek .cover{padding-top:30px}
+}
+@media(prefers-reduced-motion:reduce){.walls{transition:none}html{scroll-behavior:auto}}
+html.quiet{scroll-behavior:auto}
+
+.rotateHint{display:block;margin:10px auto 0;color:var(--ivory);font:600 12px Jakarta}
+.room .exhibit{transition:opacity .4s}
+.room .exhibit:before{content:'';position:absolute;inset:-12% -3% -4%;background:radial-gradient(ellipse at top,#fffac14d,transparent 68%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);pointer-events:none}
+.room .exhibit:focus-visible{outline:2px solid var(--gold)}

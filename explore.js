@@ -21,6 +21,8 @@ search.setAttribute('aria-label',search.placeholder)
 const results=menuBody.querySelector('.results')
 const modes=menuBody.querySelector('.modes')
 const choices=[
+ ['index.html#world','Explore Mode','islands map pulau peta 3d'],
+ ['kontak.html#guestbook',tr('Buku tamu','Guestbook'),'message pesan'],
  ['index.html#roles',tr('Pilih karakter','Character selection'),'developer leader creative'],
  ['recruiter.html',tr('Untuk perekrut','Recruiter mode'),'cv resume'],
  ['index.html#comic',tr('Cerita komik','Comic story'),'story mode'],
@@ -249,7 +251,7 @@ function direct(){
  const key=location.hash
  if(key==='#comic')$('.roleTitle button')?.click()
  if(key==='#credits')$('.creditsBtn')?.click()
- if(key==='#roles'||key==='#idcard')$(key)?.scrollIntoView()
+ if(['#world','#guestbook','#roles','#idcard'].includes(key))$(key)?.scrollIntoView()
 }
 addEventListener('hashchange',direct)
 direct()
