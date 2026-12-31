@@ -82,16 +82,16 @@ $('.events').innerHTML=events.map(([name,role,date,desc])=>'<details><summary><b
 
 }
 if($('#galeri')){
-const gallery=['hmit.webp','ept.jpg','megabit.jpg','duo.jpg','bof.jpg','tim.webp','pleno.jpg','team.jpg','stage.jpg','stairs.jpg','talk.jpg','outdoor.jpg','garden.jpg','award.jpg','campus.jpg','plenary-team.jpg','crowd.jpg']
+const gallery=["hmit.webp","ept.jpg","duo.jpg","garden.jpg","pleno.jpg","team.jpg","plenary-team.jpg","tim.webp","stairs.jpg","proxi-outdoor.jpg","proxi-table.jpg","proxi-hall.jpg","proxi-friends.jpg","proxi-peace.jpg","campus.jpg","outdoor.jpg","maba-arrival.jpg","maba-class.jpg","maba-seats.jpg","megabit.jpg","crowd.jpg","maba-stage.jpg","stage.jpg","talk.jpg","bof-mic.jpg","award.jpg","bof-certificate.jpg","bof-winner.jpg","bof.jpg"]
 const englishAlbum=en
-const captions=englishAlbum?['Indoor group portrait','Team in the garden','Auditorium','Two team members in the garden','Group on stage','Team pose','Group portrait in the hall','Participants in the courtyard','Hosts on stage','Team on the stairs','Panel discussion','Group with a poster','Garden portrait','Award presentation','Campus discussion','Group selfie in the hall','Audience in the auditorium']:['Foto bersama di dalam ruangan','Tim berkumpul di taman','Suasana auditorium','Dua panitia di taman','Foto bersama di panggung','Pose bersama tim','Foto bersama di aula','Peserta di halaman','Pembawa acara di panggung','Tim di tangga','Sesi bincang-bincang','Kelompok dengan poster','Foto di taman','Penyerahan penghargaan','Diskusi di kampus','Swafoto bersama di aula','Peserta di auditorium']
+const captions=englishAlbum?["Indoor group portrait","Team in the garden","Two team members in the garden","Garden portrait","Group portrait in the hall","Participants in the courtyard","Group selfie in the hall","Team pose","Team on the stairs","Outdoor activities under the trees","Two organizers at the event table","Organizers in the corridor","The crew posing in the stands","A smiling organizer in the classroom","Campus discussion","Group with a poster","New students arriving at the venue","Classroom presentation","Students facing the stage","Auditorium","Audience in the auditorium","Participants on stage","Hosts on stage","Panel discussion","Battle of Faculties on stage","Award presentation","Battle of Faculties certificate presentation","Celebrating an award","Group on stage"]:["Foto bersama di dalam ruangan","Tim berkumpul di taman","Dua panitia di taman","Foto di taman","Foto bersama di aula","Peserta di halaman","Swafoto bersama di aula","Pose bersama tim","Tim di tangga","Kegiatan panitia di bawah pepohonan","Dua panitia di meja kegiatan","Tim panitia di lorong","Panitia berpose di tribun","Senyum panitia di kelas","Diskusi di kampus","Kelompok dengan poster","Mahasiswa baru menuju ruang acara","Presentasi di kelas","Peserta menghadap panggung","Suasana auditorium","Peserta di auditorium","Barisan peserta di atas panggung","Pembawa acara di panggung","Sesi bincang-bincang","Sesi panggung Battle of Faculties","Penyerahan penghargaan","Penyerahan sertifikat Battle of Faculties","Selebrasi penerima penghargaan","Foto bersama di panggung"]
 const thumbs=document.createElement('div')
 thumbs.className='thumbs'
 $('.album').append(thumbs)
 const deck=$('.deck'), viewer=$('dialog')
 let selected=0
 const cards=gallery.map((file,i)=>{
- const y=['68%','59%','54%','55%','48%','68%','55%'][i]||'50%'
+ const y=({'hmit.webp':'68%','ept.jpg':'59%','megabit.jpg':'54%','duo.jpg':'55%','bof.jpg':'48%','tim.webp':'68%','pleno.jpg':'55%'})[file]||'50%'
  const caption=captions[i]
  const thumb=document.createElement('button')
  thumb.innerHTML='<img loading="lazy" alt="'+caption+'" src="assets/'+file+'">'
