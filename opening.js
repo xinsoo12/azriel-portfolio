@@ -144,7 +144,7 @@ trailer.className='teaser'
 trailer.innerHTML=`<video playsinline muted preload="none" poster="assets/film3.jpg" aria-label="MEGABIT 9.0"></video>
  <div class="transport">
   <button class="playIntro"></button>
-  <input aria-label="Trailer" type="range" min="0" max="61" step=".01" value="0">
+  <input aria-label="Trailer" type="range" min="0" max="52.55" step=".01" value="0">
   <time>00:00</time><button class="sound"></button>
  </div>`
 opening.append(trailer)
@@ -166,6 +166,9 @@ const watch=slate.querySelector('.watchMegabit')
 const forward=slate.querySelector('.goPrologue')
 // The first musical accent ends the title. The gallery clip always remains muted.
 const lead=5.77
+// Keep the gallery source intact. Trailer time zero follows the sign shot.
+const filmIn=8.65
+const filmClock=()=>Math.max(0,movie.currentTime-filmIn)
 let active=false,rolling=false,position=0,updateId=0,serial=0
 const stampTime=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0')
 function labels(){
@@ -177,6 +180,7 @@ languages.addEventListener('click',labels)
 function paintTrailer(){
  scrub.value=position
  trailer.querySelector('time').textContent=stampTime(position)
+ movie.style.visibility=movie.currentTime<filmIn-.03?'hidden':'visible'
  slate.hidden=position>=lead
  const push=slate.querySelector('.slateText').getAnimations()[0]
  if(push){push.pause();push.currentTime=position*1000}
@@ -211,11 +215,11 @@ function runTrailer(){
   if(position<lead){
    position=score.currentTime
    if(position>=lead){
-    movie.currentTime=0
+    movie.currentTime=filmIn
     movie.play().catch(fail)
    }
   }else{
-   position=lead+movie.currentTime
+   position=lead+filmClock()
    if(movie.ended||position>=Number(scrub.max)-.02){endMovie();return}
    if(!movie.seeking&&movie.readyState>=2&&Math.abs(score.currentTime-position)>.25)score.currentTime=position
   }
@@ -226,11 +230,11 @@ function runTrailer(){
  if(!intro)movie.play().catch(fail)
  updateId=requestAnimationFrame(tick)
 }
-movie.onloadedmetadata=()=>{if(Number.isFinite(movie.duration))scrub.max=lead+movie.duration}
+movie.onloadedmetadata=()=>{if(Number.isFinite(movie.duration))scrub.max=lead+movie.duration-filmIn}
 movie.onwaiting=()=>{if(active&&position>=lead)score.pause()}
 movie.onplaying=()=>{
  if(!active||!rolling){movie.pause();return}
- score.currentTime=lead+movie.currentTime
+ score.currentTime=lead+filmClock()
  if(score.paused)score.play().catch(halt)
 }
 movie.onended=()=>{if(active)endMovie()}
@@ -246,7 +250,7 @@ scrub.oninput=()=>{
  halt()
  position=Number(scrub.value)
  if(position>=Number(scrub.max)-.01){endMovie();return}
- movie.currentTime=Math.max(0,position-lead)
+ movie.currentTime=filmIn+Math.max(0,position-lead)
  paintTrailer()
  if(resume)runTrailer()
 }
@@ -262,7 +266,7 @@ function startMovie(){
  if(!movie.hasAttribute('src')||movie.error)movie.src='assets/film3.mp4'
  else movie.load()
  if(score.error)score.load()
- movie.currentTime=0
+ movie.currentTime=filmIn
  slate.hidden=false;paintTrailer()
  pause.focus({preventScroll:true})
  runTrailer()
@@ -287,7 +291,7 @@ function chooseWay(page,hash){
  const target=new URL(page,location.href)
  target.search=url.search;target.searchParams.set('lang',opening.lang)
  target.hash=hash
- try{sessionStorage.setItem('az-timelines-1','seen')}catch{}
+ try{sessionStorage.setItem('az-timelines-2','seen')}catch{}
  if(page==='index.html'&&opening.lang===root.lang&&document.querySelector('.studioPlay')){
   leave(true)
   if(hash==='world')document.querySelector('#world').scrollIntoView()
@@ -341,49 +345,116 @@ const overture=(()=>{
   ctx.fillStyle='rgba(0,6,6,.58)';ctx.fillRect(0,0,w,h)
   edition.style.bottom=(h-mid+size*136)/h*100+'%'
   quote.style.top=(mid+size*139)/h*100+'%'
-  edition.style.opacity=poster?1:ease((t-10.4)/.8)
-  quote.style.opacity=poster?1:ease((t-11.29)/1)
+  edition.style.opacity=poster?1:ease((t-11.55)/.8)
+  quote.style.opacity=poster?1:ease((t-12.1)/1)
   progress.style.transform='scaleX('+time/15+')'
-  if(!poster&&t<9.67){
-   const a=images[cut]
-   const ar=a?.naturalWidth/a?.naturalHeight||1.5
-   const cw=Math.min(w,h*.79*ar),ch=cw/ar
-   ctx.save()
-   ctx.globalAlpha=1-ease((t-8.82)/.85)
-   ctx.fillStyle='#010505';ctx.fillRect(0,0,w,h)
-   const zoom=1+.08*(cut%2?Math.max(0,1-dt):dt)
-   const left=(w-cw)/2,top=(h-ch)/2
-   if(left>4){
-    photo((cut+11)%12,0,top,left-3,ch,1.15)
-    photo((cut+1)%12,w-left+3,top,left-3,ch,1.15)
-    ctx.fillStyle='#00251aca';ctx.fillRect(0,0,w,h)
+  // Track backwards through the counter of the R. All planes share one lens.
+  const pull=poster?1:ease((t-7.06)/4.9)
+  const metal=poster?.32:ease((t-11.65)/1.55)
+  const lens=Math.min(w*.62,h*.86)
+  const z=poster?lens/size:t<7.06?-395.36+t*56:Math.min(95,Math.max(0,(t-7.06)*56))+(lens/size-95)*pull
+  const exit=poster?1:ease((t-7.06)/1.85)
+  const swing=Math.sin(Math.PI*pull)
+  const cx=461+34*pull+8*Math.sin(t*1.63)*(1-exit)
+  const cy=67+33*pull+5*Math.sin(t*1.14)*(1-exit)
+  const vx=-.64*swing+.23*Math.sin(t*1.46)*(1-exit)
+  const vy=.53*swing+.16*Math.cos(t*1.23)*(1-exit)
+  ctx.save()
+  ctx.translate(w/2,mid)
+  ctx.rotate((.15*Math.sin(t*1.18)+.07*Math.cos(t*.52))*(1-exit)-.2*swing)
+  const skew=-.105*exit
+  ctx.translate(vx*lens*(1-exit),vy*lens*(1-exit))
+  function plane(d){
+   const scale=lens/(z+d)
+   ctx.translate(vx*exit*d*scale,vy*exit*d*scale)
+   ctx.transform(scale,0,skew*scale,scale,0,0)
+   ctx.translate(-cx,-cy)
+  }
+  // Receding edges and lit rims along the extruded type.
+  if(z>0){
+   for(let j=36;j>=1;j--){
+    const d=j*(.88+1.3*swing)
+    ctx.save();plane(d)
+    ctx.fillStyle=j===36?'#f7ce78':j===31?'#836136':'hsl(163,39%,'+(6+j*.24)+'%)'
+    ctx.fill(mark,'evenodd')
+    ctx.restore()
    }
-   photo(cut,left,top,cw,ch,zoom)
-   ctx.fillStyle='#00342926';ctx.fillRect(left,top,cw,ch)
-   ctx.fillStyle='#e8cb88';ctx.fillRect(left,top,cw,1);ctx.fillRect(left,top+ch,cw,1)
+  }
+  if(!poster&&t<10.55){
+   ctx.save()
+   ctx.globalAlpha=1-ease((t-9.15)/1.4)
+   // Project each photo onto a wall using narrow strips at its camera depth.
+   function wall(i,near,far,side){
+    const horizontal=side===0||side===2
+    const a=horizontal?425-cx:42-cy,span=horizontal?72:50
+    const edge=[42-cy,497-cx,92-cy,425-cx][side]
+    const u=(horizontal?vx:vy)*exit,v=(horizontal?vy:vx)*exit
+    const start=Math.max(near,1-z)
+    if(start>=far)return
+    const edgeAt=d=>(edge+v*d)*lens/(z+d)
+    const n=Math.min(95,Math.ceil(Math.abs(edgeAt(start)-edgeAt(far))/4)+1)
+    ctx.save()
+    ctx.transform(1,0,skew,1,0,0)
+    if(!horizontal)ctx.transform(0,1,1,0,0,0)
+    const im=images[i%12]
+    const good=im?.naturalWidth
+    for(let k=0;k<n;k++){
+     const d=start+(far-start)*k/n,b=start+(far-start)*(k+1)/n
+     const s=lens/(z+(b+d)/2),x=(a+u*(b+d)/2)*s
+     const y=edgeAt(d),y2=edgeAt(b),top=Math.min(y,y2),height=Math.abs(y-y2)+1.6
+     if(Math.abs(top)>Math.max(w,h)*1.4&&Math.abs(top+height)>Math.max(w,h)*1.4)continue
+     if(good){
+      let r=(d-near)/(far-near),step=(b-d)/(far-near)
+      if(y>y2)r=1-r-step
+      if(horizontal)ctx.drawImage(im,0,r*im.naturalHeight,im.naturalWidth,step*im.naturalHeight,x-1,top,span*s+2,height)
+      else{
+       ctx.save();ctx.transform(0,1,1,0,0,0)
+       ctx.drawImage(im,r*im.naturalWidth,0,step*im.naturalWidth,im.naturalHeight,top,x-1,height,span*s+2)
+       ctx.restore()
+      }
+     }
+    }
+    const point=(d,f)=>[(a+u*d+span*f)*lens/(z+d),edgeAt(d)]
+    ctx.beginPath();ctx.moveTo(...point(start,0));ctx.lineTo(...point(start,1))
+    ctx.lineTo(...point(far,1));ctx.lineTo(...point(far,0));ctx.closePath()
+    ctx.fillStyle=horizontal?'#04171477':'#05241935';ctx.fill()
+    ctx.strokeStyle=side%2?'#ffe4a1':'#a2ffdc';ctx.lineWidth=Math.max(1,lens/(z+far)*.32);ctx.stroke()
+    ctx.restore()
+   }
+   ctx.save();plane(465)
+   photo(cut,425,42,72,50,1+.1*dt)
+   ctx.restore()
+   for(let j=6;j>=0;j--){
+    const far=Math.min(465,(j+1)*68)
+    for(let side=0;side<4;side++)wall(j*5+side,j*68,far,side)
+   }
+   // Passing frames, suspended between the walls on musical accents.
+   for(let j=11;j>=0;j--){
+    const age=t-cuts[j]
+    if(age<-.7||age>.62)continue
+    const distance=39+age*56
+    if(distance<2)continue
+    ctx.save()
+    ctx.globalAlpha*=ease((age+.7)/.5)*(1-ease((age-.32)/.3))
+    ctx.scale(lens/distance,lens/distance)
+    ctx.translate((j%2?1:-1)*(13-age*39),2*Math.sin(j))
+    ctx.rotate((j%2?1:-1)*.08)
+    const ratio=images[j]?.naturalWidth/images[j]?.naturalHeight||1.45
+    const width=Math.min(50,38*ratio),height=width/ratio
+    photo(j,-width/2,-height/2,width,height)
+    ctx.strokeStyle='#f8dda4';ctx.lineWidth=.18
+    ctx.strokeRect(-width/2,-height/2,width,height)
+    ctx.restore()
+   }
    ctx.restore()
   }
-  if(!poster&&t<8.82)return
-  const pull=poster?1:ease((t-8.82)/2.47)
-  const depth=1/(.026+.974*pull)
-  const metal=poster?.32:ease((t-10.56)/1.5)
-  ctx.save()
-  ctx.globalAlpha=poster?1:ease((t-8.82)/.72)
-  ctx.translate(w/2,mid)
-  ctx.scale(size*depth,size*depth)
-  ctx.transform(1,0,-.105,1,0,0)
-  ctx.translate(-399-96*pull,-100)
-  ctx.lineJoin='round'
-  for(let j=13;j>0;j--){
-   ctx.save();ctx.translate(-j*.52,j)
-   ctx.lineWidth=3;ctx.strokeStyle=j===13?'#947038':j===10?'#d9b771':'#15201e'
-   ctx.stroke(mark);ctx.fillStyle='#101817';ctx.fill(mark,'evenodd');ctx.restore()
-  }
+  if(z<1){ctx.restore();return}
+  plane(0)
   ctx.save()
   ctx.clip(mark,'evenodd')
   ctx.fillStyle='#155145';ctx.fillRect(0,0,1000,200)
   const edges=[0,187,365,564,638,818,992]
-  const picks=poster?[2,3,5,7,11,10]:[0,8,11,4,6,1]
+  const picks=poster?[2,3,5,7,11,10]:[0,8,11,4,6,1].map((n,i)=>(n+Math.floor(Math.min(t,11.3)*1.7+i*.24))%12)
   picks.forEach((n,i)=>photo(n,edges[i],0,edges[i+1]-edges[i],200,1+.08*(1-pull)))
   ctx.fillStyle=gradient(['#ffe6ab70','#0000','#00191233','#011c19c0'])
   ctx.fillRect(0,0,1000,200)
@@ -391,7 +462,7 @@ const overture=(()=>{
   ctx.fillStyle=gradient(['#ffe3a1','#fffde9','#c79a52','#684421','#fae4a9','#fff5ce','#b28240'])
   ctx.fillRect(0,0,1000,200);ctx.restore()
   if(!poster){
-   const x=(t-11.29)*650-200
+   const x=(t-12.1)*650-200
    const glow=ctx.createLinearGradient(x,0,x+260,80)
    glow.addColorStop(0,'#fff0');glow.addColorStop(.5,'#fffdeedb');glow.addColorStop(1,'#fff0')
    ctx.fillStyle=glow;ctx.fillRect(0,0,1000,200)
@@ -493,7 +564,7 @@ function leave(immediate){
  overture.close()
  halt();active=false
  opened=true
- try{sessionStorage.setItem('az-timelines-1','seen')}catch{}
+ try{sessionStorage.setItem('az-timelines-2','seen')}catch{}
  const finish=()=>{
   cancelAnimationFrame(frame)
   if(location.hash==='#intro')history.replaceState(null,'',location.pathname+location.search)
@@ -522,7 +593,7 @@ addEventListener('resize',landscape)
 reduced.addEventListener('change',landscape)
 replay.onclick=showOpening
 let opened=false
-try{opened=sessionStorage.getItem('az-timelines-1')==='seen'}catch{}
+try{opened=sessionStorage.getItem('az-timelines-2')==='seen'}catch{}
 if(location.hash==='#intro'||(!opened&&(!location.hash||location.hash==='#beranda')))showOpening()
 addEventListener('hashchange',()=>{if(location.hash==='#intro')showOpening()})
 
