@@ -28,10 +28,26 @@ for(const btn of all('.switch button'))btn.onclick=()=>{
  $('.switch span').textContent=next?'02 / 02':'01 / 02'
  img.animate([{opacity:.45},{opacity:1}],{duration:220})
 }
-for(let i=0;i<150;i++){
- const length=210+(i*37%83)
- $('.rays').innerHTML+='<path transform="rotate('+i*2.4+' 300 300)" d="M297 185L300 '+(300-length)+'L'+(302+i%7)+' 185Z"/>'
-}
+// Build the rotating dial and solid dice once, outside the portrait controls.
+const art=$('.art')
+const dial=document.createElement('div')
+dial.className='dial'
+dial.setAttribute('aria-hidden','true')
+$('.rays').replaceWith(dial)
+art.querySelectorAll('.flash').forEach((bolt,index)=>{
+ const mount=document.createElement('div')
+ mount.setAttribute('aria-hidden','true')
+ mount.className='relic'+(index?' low':'')
+ const cube=document.createElement('div')
+ cube.className='die'
+ for(const label of (index?['</>','{ }','JS','<>','✦','⚡']:['AZ','✦','AZ','✦','⚡','✦'])){
+  const face=document.createElement('span')
+  face.textContent=label
+  cube.append(face)
+ }
+ mount.append(cube)
+ bolt.replaceWith(mount)
+})
 $('.strip div').innerHTML=Array(4).fill((en?['Web Development','Networking','Cybersecurity','Visual Design','Event Management']:['Pengembangan Web','Jaringan','Keamanan Siber','Desain Visual','Manajemen Acara']).map(s=>'<span>'+s+'</span>').join('')).join('')
 }
 if($('#skill')){
@@ -136,22 +152,6 @@ viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
 showFrame(Math.max(0,gallery.findIndex(file=>file.split(".")[0]===location.hash.slice(1))))
 
 }
-// Tilt each panel around its own center, with a separate layer for foreground art.
-const motion=matchMedia('(prefers-reduced-motion: no-preference) and (pointer:fine)')
-for(const panel of all('.art,.cert,.identity,h1 strong')){
- panel.addEventListener('pointermove',e=>{
-  if(!motion.matches)return
-  const box=panel.getBoundingClientRect()
-  const x=(e.clientX-box.left)/box.width-.5,y=(e.clientY-box.top)/box.height-.5
-  panel.style.setProperty('--pitch',(-y*14)+'deg')
-  panel.style.setProperty('--yaw',(x*18)+'deg')
-  panel.style.setProperty('--shine',(50+x*90)+'%')
- })
- panel.addEventListener('pointerleave',()=>{
-  for(const name of ['--pitch','--yaw','--shine'])panel.style.removeProperty(name)
- })
-}
-
 if($('#tentang')){
  const photo=$('.bio img'),card=document.createElement('figure')
  card.className='identity'
@@ -258,4 +258,24 @@ if($('#proyek')){
 }
 
 
+
+
+// Tilt each panel around its own center, with a separate layer for foreground art.
+const motion=matchMedia('(prefers-reduced-motion: no-preference) and (pointer:fine)')
+for(const panel of all('.art,.cert,.identity,.channels a,.branch button,h1 strong')){
+ const isArt=panel.matches('.art')
+ const surface=isArt?panel.closest('.hero'):panel
+ const strength=isArt?1.4:panel.matches('.channels a,.branch button') ? 0.65 : 1
+ surface.addEventListener('pointermove',e=>{
+  if(!motion.matches||document.documentElement.classList.contains('quiet'))return
+  const box=surface.getBoundingClientRect()
+  const x=(e.clientX-box.left)/box.width-.5,y=(e.clientY-box.top)/box.height-.5
+  panel.style.setProperty('--pitch',(-y*14*strength)+'deg')
+  panel.style.setProperty('--yaw',(x*18*strength)+'deg')
+  panel.style.setProperty('--shine',(50+x*90)+'%')
+ })
+ surface.addEventListener('pointerleave',()=>{
+  for(const name of ['--pitch','--yaw','--shine'])panel.style.removeProperty(name)
+ })
+}
 
