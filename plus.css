@@ -63,3 +63,12 @@
 @media(max-width:380px){.bar .logo img{display:none}.bar .logo{font-size:14px}.social{gap:8px}.social a{width:36px;height:36px}.lang{padding:5px}.bar .small{padding:6px}}
 @media(prefers-reduced-motion:reduce){.halo,.introFX,.gate{display:none}}
 
+
+/* Maintain contrast in the navigation, intro and CV controls. */
+button.readCV,.languages button{appearance:none;-webkit-appearance:none}
+button.readCV{background:#082820;color:#ffe5a4;border:1px solid #b79451;border-radius:9px;padding:9px 14px;line-height:1.4}
+.night button.readCV{background:#25172f;color:#f4dcff;border-color:#b492ed}
+button.readCV:is(:hover,:active,[aria-pressed=true]){color:#071a12;background:var(--metal,#ffda8a)}
+:is(.languages button,button.readCV):focus-visible{outline:2px solid var(--ivory,#fff4ce);outline-offset:3px}
+@media(max-width:600px){.social button.readCV{padding:8px 12px;font-size:13px}}
+@media(max-width:355px){.bar .small svg{display:none}.bar .logo{font-size:13px}.bar{gap:5px}}
