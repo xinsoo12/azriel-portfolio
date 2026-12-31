@@ -1,0 +1,16 @@
+# Bundles and local screenshots at the project root
+/*.zip
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+
+# Local settings and development tools
+.env
+.env.*
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

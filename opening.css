@@ -1,0 +1,72 @@
+.opening[open]{position:fixed;inset:0;display:grid;place-items:center;margin:0;padding:0;width:100vw;max-width:none;height:100dvh;max-height:none;overflow:hidden;background:#020d0b;color:#fff5cf;border:none;isolation:isolate}
+.opening::backdrop{background:transparent}
+.opening canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.marquee,.credits{position:absolute;left:0;right:0;display:flex;align-items:center;padding:0 4vw;height:clamp(54px,8dvh,90px);background:#010605eb}
+.marquee{top:0;justify-content:space-between;border-bottom:1px solid #dabc692d}
+.credits{bottom:0;justify-content:center;text-align:center;gap:18px;color:#e7dabc;font-size:clamp(9px,.78vw,13px);font-weight:600;letter-spacing:.26em;border-top:1px solid #dabc692d}
+.credits b{font-weight:inherit}
+.credits span{color:var(--gold);font-size:18px}
+.skip{color:#ffedbb;border:0;background:transparent;font-size:14px;font-weight:700;padding:8px}
+.titleScene{text-align:center;display:flex;flex-direction:column;align-items:center;width:100%;gap:clamp(12px,2.5dvh,34px)}
+.seal{width:min(36dvh,60vw,420px);aspect-ratio:1;position:relative;filter:drop-shadow(0 2px 5px #0009)}
+.seal:before{content:'';position:absolute;inset:16%;border-radius:50%;background:radial-gradient(ellipse at 50% 38%,#082620,#000c0a 85%);box-shadow:0 0 38px #66ffba44,0 0 90px #0a462e}
+.seal svg{position:relative;display:block;width:100%}
+.edition{display:flex;align-items:center;gap:18px;color:var(--gold);font:700 clamp(10px,1vw,15px) Jakarta;letter-spacing:.38em;text-shadow:0 2px 6px #000}
+.edition:before,.edition:after{content:'';width:clamp(24px,7vw,110px);height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.edition:after{transform:rotate(180deg)}
+#openingName{font:normal min(8dvh,9.2vw,98px)/1.04 Georgia,'Times New Roman',serif;text-transform:uppercase;letter-spacing:.065em;margin:0;color:#fff4ce;text-shadow:0 3px 17px #000,0 1px 2px #0007}
+.enter{border:1px solid #ffedad;padding:14px 32px;background:var(--metal);box-shadow:0 0 0 4px #07120e,0 0 0 5px #e2bd6477,0 12px 40px #0009;color:#0a1812;font-size:15px;font-weight:800;letter-spacing:.04em;margin-top:1.4dvh;border-radius:3px;white-space:pre}
+.enter:hover,.skip:hover{filter:brightness(1.16)}
+.opening button:focus-visible{outline:2px solid white;outline-offset:6px}
+.replay{display:block;margin:14px auto 28px;color:var(--gold);border:0;background:none;font-size:14px;font-weight:700;padding:12px}
+.replay:hover{text-decoration:underline}
+@media(max-width:600px){.credits{gap:10px;letter-spacing:.11em;font-size:9px}.titleScene{gap:24px}.enter{font-size:14px;padding:12px 22px}.skip{font-size:13px}}
+@media(max-height:630px){.titleScene{gap:11px}.seal{width:29dvh}.marquee,.credits{height:44px}.enter{padding:7px 18px;font-size:13px}}
+@media(max-height:470px){.credits{display:none}.titleScene{margin-top:42px;gap:6px}.seal{width:31dvh}.edition{display:none}#openingName{font-size:7.6dvh}.enter{padding:6px 16px}}
+@media(prefers-reduced-motion:no-preference){
+ .opening[open]{animation:fadeUp .48s ease-out both}
+ .opening canvas{animation:skyIn 3.4s ease-out both}
+ .seal{animation:arrive 1.65s cubic-bezier(.15,.75,.22,1) both}
+ .orbit{animation:revolve 26s linear infinite}
+ .edition{animation:fadeUp .7s .55s both}
+ #openingName{animation:titles 1.4s .72s both}
+ .enter{animation:fadeUp .55s 1.48s both}
+ .opening.leaving{animation:depart .65s ease-in both}
+ .opening.leaving .titleScene{animation:toward .65s ease-in both}
+ @keyframes skyIn{from{transform:scale(1.18);filter:brightness(.25)}to{transform:scale(1);filter:brightness(1)}}
+ @keyframes arrive{from{transform:scale(.45) rotate(-25deg);opacity:0;filter:blur(15px)}to{transform:none;opacity:1}}
+ @keyframes revolve{to{transform:rotate(360deg)}}
+ @keyframes fadeUp{from{opacity:0}to{opacity:1}}
+ @keyframes titles{from{letter-spacing:.16em;opacity:0;filter:blur(7px)}to{opacity:1}}
+ @keyframes toward{to{transform:scale(1.65);filter:blur(10px)}}
+ @keyframes depart{0%{opacity:1}100%{opacity:0}}
+}
+
+.opening [hidden]{display:none!important}
+.opening .marquee{z-index:4}
+.opening.hasMovie .credits{display:none}
+.teaser{position:absolute;inset:0;background:black;display:grid;place-items:center}
+.teaser video{width:100%;height:100dvh;object-fit:contain}
+.transport{position:absolute;bottom:0;left:0;right:0;padding:10px 5vw max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:16px;background:linear-gradient(transparent,#000b)}
+.transport button{background:#061d17dd;border:1px solid #cfab61;border-radius:20px;color:#ffdf91;white-space:nowrap;padding:7px 15px;font-size:14px;font-weight:700}
+.transport input{min-width:0;flex:1;accent-color:var(--gold);cursor:pointer}
+.opening:not(.hasMovie) .titleScene{animation:fadeUp .45s both}
+.opening:not(.hasMovie) .enter{animation-delay:.12s}
+.opening:not(.hasMovie) #openingName,.opening:not(.hasMovie) .edition,.opening:not(.hasMovie) .seal{animation:none}
+.opening.leaving .titleScene{animation:toward .65s ease-in both}
+.portraitLens{position:relative;display:block;width:100%;padding:0;background:none;border:none;touch-action:pan-y;overflow:hidden;cursor:crosshair}
+.portraitLens:disabled{cursor:default}
+.portraitLens>*{pointer-events:none}
+.portraitLens:not(:disabled) img{object-position:center 60%}
+.portraitLens .ink{position:absolute;inset:0;height:100%;opacity:0}
+.portraitLens.looking:not(.pinned) .ink{opacity:1;mask-image:radial-gradient(circle 8rem at var(--px) var(--py),black 50%,transparent)}
+.portraitLens.pinned .ink{opacity:1}
+.portraitLens span{position:absolute;bottom:5%;left:4%;border:1px solid var(--gold);color:var(--gold);background:#021916eb;font:700 13px Jakarta;padding:7px 12px;border-radius:24px}
+.portraitLens:disabled .ink,.portraitLens:disabled span{display:none}
+@media(max-width:600px){
+ .transport{gap:8px;padding-inline:10px}
+ .transport button{font-size:12px;padding:6px 9px}
+ .portraitLens span{font-size:11px;padding:5px 8px;bottom:10%}
+ .portraitLens.looking:not(.pinned) .ink{mask-image:radial-gradient(circle 6rem at var(--px) var(--py),black 50%,transparent)}
+}
+@media(prefers-reduced-motion:reduce){.opening *{animation:none!important}}

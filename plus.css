@@ -1,0 +1,65 @@
+.bar{gap:clamp(12px,1.6vw,28px)}
+.lang,.readCV,.medalActions button,.years button{background:#071e18;color:var(--gold);border:1px solid #8e743b;border-radius:7px;padding:7px 12px;font-size:14px;font-weight:800}
+.lang:hover,.readCV:hover,.years button[aria-pressed=true],.medalActions button:hover{color:#051810;background:var(--metal)}
+.bio .readCV{margin:12px 0}
+#galeri .print{grid-template-rows:100%;padding:9px}
+.thumbs{margin-top:36px;display:grid;grid-template-columns:repeat(9,1fr);gap:10px}
+.thumbs button{border:2px solid #37594a;padding:2px;background:#02110d}
+.thumbs img{width:100%;aspect-ratio:1.35;object-fit:cover;display:block;object-position:center 62%}
+.thumbs button:hover,.thumbs [aria-pressed=true]{border-color:var(--gold)}
+#galeri output{min-width:80px}
+.introFX,.gate{position:fixed;inset:0;z-index:1000;background:radial-gradient(ellipse,#125938,#03100c 61%);color:var(--gold);border:none;display:grid;place-content:center;justify-items:center;gap:22px;width:100%;height:100%;animation:vanish 1.6s forwards}
+.introFX span{display:grid;place-content:center;font:105px Comic;background:var(--metal);background-clip:text;color:transparent;position:relative;width:188px;height:188px}
+.introFX span:after,.gate:after{content:'';position:absolute;inset:0;border-radius:50%;border:3px solid #edcc75;border-left:6px solid #39ffae;border-right:6px solid #39ffae;box-shadow:0 0 30px #42ffb199,inset 0 0 22px #63ffaf66;outline:1px dashed #ffdd81;outline-offset:10px;animation:spin 1.6s ease-out}
+.introFX b{letter-spacing:5px;margin-top:12px}
+.introFX small{position:absolute;bottom:7%;color:white}
+.gate{pointer-events:none;animation:portal .35s both}
+.gate:after{margin:auto;width:32vmin;height:32vmin;animation:spin .4s}
+@keyframes spin{from{transform:scale(.18) rotate(-240deg)}to{transform:scale(1) rotate(120deg)}}
+@keyframes vanish{0%,75%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes portal{from{clip-path:circle(0 at center)}to{clip-path:circle(75% at center)}}
+.halo{position:fixed;top:0;left:0;pointer-events:none;z-index:800;transition:transform .095s ease-out}
+.halo:after{content:'';position:absolute;inset:-12px;border-radius:50%;border:1px solid var(--gold);box-shadow:0 0 14px #55ffbb90;transition:scale .2s}
+.halo.point:after{scale:1.5}
+.night{--gold:#efc5ff;--metal:linear-gradient(120deg,#b58bee,#f4d7ff,#b492ed);--ivory:#fff1ff}
+.night body{background:radial-gradient(ellipse at top,#322243,#0d0917 70%) fixed}
+.night :is(header,nav,.strip,article,.insight,.branch button,.channels a,.story,.stats,details,.lang,.bar .small){background:#25172f}
+.night #beranda,.night #dust{background:radial-gradient(ellipse at 70% 40%,#904acd42,transparent 60%)}
+.night :is(h1 strong,h2 span,.cover span){background-image:var(--metal)}
+.night .logo span{color:#c39cfb}
+.notice{position:fixed;bottom:8%;left:50%;translate:-50%;background:#100b18;color:var(--gold);padding:15px 25px;border:1px solid;z-index:900}
+.reader{max-width:min(92vw,820px);max-height:90dvh;padding:0}
+.reader .close{position:sticky;float:right;top:12px;margin:12px;z-index:2}
+.pageBody{padding:clamp(16px,4vw,42px)}
+.pageBody h2{font-size:clamp(33px,4vw,56px);margin:12px 0}
+.pageBody img{height:auto;max-height:70vh}
+.study b,.chapterView a,.stats a,.years strong,.medalActions a{color:var(--gold);font-weight:800}
+.stats,.story,.medal{margin-top:36px;border:var(--edge);background:linear-gradient(130deg,#0c412f,#031812);box-shadow:var(--shadow);padding:24px}
+.stats,.stats div,.years,.medalActions{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.stats span{text-align:center;font-size:14px}
+.stats b{display:block;font:34px Comic;color:var(--gold)}
+.stats small{color:#dadfd9}
+.years{justify-content:start}
+.years strong,.chapterView h3{font:36px Comic;margin:0 auto 0 0;letter-spacing:1px}
+.chapterView{display:grid;align-items:center;grid-template-columns:38% auto;gap:30px;margin-top:22px}
+.chapterView img{width:100%;height:222px;object-fit:cover;object-position:50% 62%;border:var(--edge)}
+.chapterView p{margin:12px 0}
+#timeline{scroll-margin-top:110px}
+.medal{margin:0;padding:14px;perspective:1200px}
+.flip{display:block;position:relative;width:100%;height:clamp(340px,31vw,440px);border:none;background:none;transform-style:preserve-3d;transition:transform .6s}
+.flip[aria-pressed=true]{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;backface-visibility:hidden;background:radial-gradient(ellipse,#24674a,#02120d);border:var(--edge);padding:14px}
+.face img{height:55%;max-width:95%;object-fit:contain;filter:drop-shadow(0 8px 8px #0008)}
+.face b{position:absolute;left:6%;top:15%;background:var(--metal);border-radius:50%;width:56px;height:56px;display:grid;place-content:center;font:32px Comic;color:#171409;z-index:1;box-shadow:var(--shadow)}
+.face strong{font:clamp(26px,2.5vw,39px) Comic;letter-spacing:1px;color:var(--gold)}
+.face small{font-size:12px;letter-spacing:1.5px}
+.reverse{transform:rotateY(180deg);padding:10%}
+.reverse strong{font-size:70px}
+.medalActions{padding:16px 6px 4px}
+@media(max-width:1150px){nav{gap:12px;font-size:13px}.bar{gap:10px}.bar .logo{font-size:16px}.lang{padding:6px}.bar .small{padding:8px}}
+@media(min-width:881px) and (max-width:1010px){.bar{width:97%}nav{font-size:12px;gap:9px}.bar .logo img{display:none}.bar .small{font-size:12px}}
+@media(max-width:880px){nav{font-size:16px;gap:21px}.thumbs{grid-template-columns:repeat(6,1fr)}.stats{flex-direction:column}.stats div{gap:25px}.chapterView{grid-template-columns:1fr}.years{gap:10px}.years strong{width:100%}}
+@media(max-width:600px){.bar{gap:7px}.bar .logo{font-size:15px}.lang{font-size:12px}.social{gap:12px;flex-wrap:wrap}.readCV{padding:6px}.thumbs{grid-template-columns:repeat(4,1fr);gap:6px}.stats,.story{padding:14px}.stats div{gap:14px}.stats span{font-size:12px}.medal{padding:8px}.face{gap:8px}.face small{font-size:10px}.face img{height:auto;max-height:55%}.medalActions{font-size:13px}}
+@media(max-width:380px){.bar .logo img{display:none}.bar .logo{font-size:14px}.social{gap:8px}.social a{width:36px;height:36px}.lang{padding:5px}.bar .small{padding:6px}}
+@media(prefers-reduced-motion:reduce){.halo,.introFX,.gate{display:none}}
+

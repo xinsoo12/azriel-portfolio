@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Azriel Raihan Eldova Hartoto</title>
+<script src="language.js"></script>
+<style>
+@font-face{font-family:Jakarta;src:url(assets/body.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:#eef3f0;color:#182923;font:500 16px/1.65 Jakarta,sans-serif}
+main{max-width:900px;margin:auto;background:white;padding:clamp(20px,5vw,58px)}
+nav,header{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+nav a:first-child{margin-right:auto}
+a{color:#086147;font-weight:750;text-underline-offset:4px}
+nav a,button{font:700 14px Jakarta;text-decoration:none}
+button{background:#064932;color:white;padding:10px 14px;border:0;border-radius:6px;cursor:pointer}
+header{margin:35px 0 18px;flex-wrap:nowrap;gap:24px}
+img{width:110px;height:132px;object-fit:cover;object-position:center 65%;border-radius:6px}
+h1{line-height:1.2;letter-spacing:-.04em;font-size:clamp(23px,4vw,36px);margin:0 0 10px}
+h2{border-top:1px solid #bfd1ca;font-size:20px;padding-top:14px;margin-bottom:8px;color:#085b40}
+p{margin:6px 0 14px}
+address{display:flex;gap:16px;flex-wrap:wrap;font-style:normal;font-size:14px}
+@media(max-width:550px){img{width:74px;height:100px}header{gap:12px}body{font-size:14px}nav{gap:10px}nav a:first-child{width:100%}}
+@media print{@page{size:A4;margin:15mm}body{font-size:11pt;background:white}main{padding:0}nav{display:none}header{margin:0 0 12px}h2{font-size:14pt}p{break-inside:avoid}}
+</style><link rel="stylesheet" href="cursor.css">
+<main></main>
+<script>
+document.querySelector('main').innerHTML=`
+<nav><a href="index.html${url.search}#home">← ${tr('Portofolio','Portfolio')}</a>
+<a href="recruiter.html?lang=${tr('en','id')}">${tr('English','Indonesia')}</a>
+<a href="assets/cv.pdf" download="CV-Azriel.pdf">${tr('Unduh CV','CV in Indonesian')}</a>
+<button onclick="window.print()">${tr('Cetak','Print')}</button></nav>
+<header><img src="assets/azriel.png" alt="Azriel"><div><h1>Azriel Raihan Eldova Hartoto</h1>
+${tr('S1 Teknologi Informasi · Fakultas Informatika','BSc Information Technology · School of Computing')}<br>Telkom University · 2024–2028 ${tr('(perkiraan)','(expected)')}</div></header>
+<address><a href="mailto:rebbel1210@gmail.com">rebbel1210@gmail.com</a><a href="https://wa.me/6281317968775">+62 813 1796 8775</a><a href="https://github.com/xinsoo12">GitHub</a><a href="https://www.linkedin.com/in/azriel-eldova">LinkedIn</a></address>
+<h2>${tr('Profil','Profile')}</h2>
+<p>${tr('Saya mengembangkan aplikasi web dan tertarik pada keamanan sistem. Dalam dua proyek tim, saya mengerjakan alur persetujuan magang, autentikasi pengguna, dan akses admin.','I build web applications and take an interest in system security. Across two team projects, I worked on internship approvals, authentication and administrator access.')}</p>
+<b>Next.js · Laravel · Java · Python · PostgreSQL · MySQL · REST API · JDBC</b>
+<h2>${tr('Proyek tim','Team projects')}</h2>
+<a href="https://github.com/arazzki/Apprentice.ly">Apprentice.ly ↗</a> · Spring Boot, Next.js, PostgreSQL
+<p>${tr('Saya mengerjakan alur lamaran dari pengajuan mahasiswa hingga persetujuan dosen dan mitra industri, termasuk validasi keputusan dan tampilan dashboard.','I implemented the student application flow through faculty and industry review, including decision validation and dashboard updates.')}</p>
+<a href="https://github.com/arazzki/SewaKit">SewaKit ↗</a> · Laravel Sanctum, Next.js, PostgreSQL
+<p>${tr('Saya membangun fitur login, pengelolaan akun, kategori barang, dan dashboard admin untuk platform sewa alat antarmahasiswa.','I built login, account management, item categories and the admin dashboard for a peer rental platform.')}</p>
+<h2>${tr('Kepemimpinan','Leadership')} · 2026</h2>
+<b>MEGABIT 9.0 · ${tr('Ketua Pelaksana','Chair')}</b>
+<p>${tr('Saya memimpin persiapan orientasi mahasiswa baru dan koordinasi antara panitia, himpunan, dan program studi.','I led orientation planning and coordinated the committee, student association and department.')}</p>
+<b>IT Connect · ${tr('Koordinator Divisi Acara','Events coordinator')}</b>
+<p>${tr('Saya merancang alur penyambutan, mengarahkan pembawa acara dan pemateri, serta memimpin evaluasi.','I planned welcome sessions, briefed hosts and speakers, and led the post-event review.')}</p>
+<h2>Samsung Innovation Campus · 2026</h2>
+<a href="assets/120.pdf">Python Programming · 96/100</a> &nbsp; · &nbsp; <a href="assets/165.pdf">Internet of Things · 81/100</a>`
+</script>
+</html>
+
+

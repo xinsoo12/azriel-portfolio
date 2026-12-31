@@ -1,0 +1,261 @@
+const $=s=>document.querySelector(s)
+const all=s=>document.querySelectorAll(s)
+const profiles={GitHub:'github.com/xinsoo12',LinkedIn:'www.linkedin.com/in/azriel-eldova',Instagram:'www.instagram.com/zrleldov',WhatsApp:'wa.me/6281317968775'}
+for(const el of all('.social')) for(const [name,url] of Object.entries(profiles)){
+ el.innerHTML+='<a aria-label="'+name+'" title="'+name+'" href="https://'+url+'"><img alt="" src="assets/'+name+'.svg"></a>'
+}
+const menu=$('#menu'),nav=$('nav')
+function toggle(open){
+ nav.classList.toggle('open',open)
+ menu.setAttribute('aria-expanded',open)
+ menu.textContent=open?'×':'☰'
+}
+menu.onclick=()=>toggle(!nav.classList.contains('open'))
+document.addEventListener('click',e=>{if(e.target!==menu)toggle(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)})
+// Keep existing bookmarks from the original single-page version working.
+if($('#beranda') && location.hash){
+ const destination=Array.from(all('header a')).find(a=>a.getAttribute('href')===location.hash.slice(1)+'.html')
+ if(destination)location.replace(destination.href+url.search)
+}
+if($('#beranda')){
+let next=false
+for(const btn of all('.switch button'))btn.onclick=()=>{
+ next=!next
+ const img=$('#photo')
+ img.src=next?'assets/lounge.png':'assets/azriel.png'
+ img.alt=next?tr('Azriel di sofa biru','Azriel on a blue sofa'):tr('Azriel tersenyum dengan tangan bersilang','Azriel smiling with his arms crossed')
+ $('.switch span').textContent=next?'02 / 02':'01 / 02'
+ img.animate([{opacity:.45},{opacity:1}],{duration:220})
+}
+for(let i=0;i<150;i++){
+ const length=210+(i*37%83)
+ $('.rays').innerHTML+='<path transform="rotate('+i*2.4+' 300 300)" d="M297 185L300 '+(300-length)+'L'+(302+i%7)+' 185Z"/>'
+}
+$('.strip div').innerHTML=Array(4).fill((en?['Web Development','Networking','Cybersecurity','Visual Design','Event Management']:['Pengembangan Web','Jaringan','Keamanan Siber','Desain Visual','Manajemen Acara']).map(s=>'<span>'+s+'</span>').join('')).join('')
+}
+if($('#skill')){
+const groups={
+ 'Pemrograman':['Next.js','Laravel','Python','Java','PostgreSQL','MySQL','REST API (Sanctum)','JDBC'],
+ 'Organisasi':['Manajemen Program & Acara','Koordinasi Tim','Public Speaking / MC','Perancangan Konsep & Ice-Breaking'],
+ 'Desain':['Desain Visual Branding']
+}
+for(const key of ['Semua',...Object.keys(groups)]){
+ const btn=document.createElement('button')
+ btn.textContent=key
+ $('.controls').append(btn)
+ btn.onclick=()=>{
+  for(const b of all('.controls button'))b.setAttribute('aria-pressed',b===btn)
+  $('.skills').innerHTML=(groups[key]||Object.values(groups).flat()).map(s=>'<span>'+s+'</span>').join('')
+ }
+}
+$('.controls button').click()
+}
+if($('#pengalaman')){
+const events=[
+ ['IT Connect','Koordinator Divisi Acara','Agu – Sep 2026','Saya merancang alur penyambutan mahasiswa baru, mengarahkan MC dan pemateri, lalu memimpin evaluasi acara.'],
+ ['Battle of Faculties','Staf Divisi Acara','Jun 2026 – sekarang','Sebagai Game Coordinator, saya merancang aturan permainan, menyiapkan properti, dan memandu sesi ice-breaking bersama MC.'],
+ ['MEGABIT 9.0','Ketua Pelaksana','Mei – Sep 2026','Saya memimpin persiapan PKKMB Teknologi Informasi, menghubungkan panitia dengan himpunan dan program studi, serta menangani kendala di lapangan.'],
+ ['EVEREST','Staf Divisi Badminton','Apr – Jun 2026','Saya menyusun regulasi, jadwal, dan bagan turnamen bulu tangkis serta memeriksa perlengkapan dan hasil pertandingan.'],
+ ['PROXIMITI 2026','Wakil Koordinator Event Planner Team','Mar – Nov 2026','Saya membantu menyusun konsep kaderisasi, membagi tugas tim, dan menyelaraskan alur sesi dengan pemateri dan tim lapangan.'],
+ ['HMIT','Staf Bidang Kemahasiswaan','Feb 2026 – sekarang','Bersama Himpunan Mahasiswa Information Technology, saya merancang dan mengevaluasi program orientasi agar mahasiswa baru lebih mudah beradaptasi.'],
+ ['HMIT','Staf Magang / Muda','Okt – Des 2025','Saya mendukung pelaksanaan program kerja Divisi Kemahasiswaan Himpunan Mahasiswa Information Technology.'],
+ ['MEGABIT 8.0','Staf Divisi Acara & MC','Mei – Sep 2025','Saya menyiapkan sesi permainan, menjelaskan aturan, dan memandu peserta sebagai MC.']
+]
+$('.events').innerHTML=events.map(([name,role,date,desc])=>'<details><summary><b>'+name+'</b><span>'+role+'</span><small>'+date+'</small></summary><p>'+desc+'</p></details>').join('')
+
+}
+if($('#galeri')){
+const gallery=['hmit.webp','ept.jpg','megabit.jpg','duo.jpg','bof.jpg','tim.webp','pleno.jpg','team.jpg','stage.jpg','stairs.jpg','talk.jpg','outdoor.jpg','garden.jpg','award.jpg','campus.jpg','plenary-team.jpg','crowd.jpg']
+const englishAlbum=en
+const captions=englishAlbum?['Indoor group portrait','Team in the garden','Auditorium','Two team members in the garden','Group on stage','Team pose','Group portrait in the hall','Participants in the courtyard','Hosts on stage','Team on the stairs','Panel discussion','Group with a poster','Garden portrait','Award presentation','Campus discussion','Group selfie in the hall','Audience in the auditorium']:['Foto bersama di dalam ruangan','Tim berkumpul di taman','Suasana auditorium','Dua panitia di taman','Foto bersama di panggung','Pose bersama tim','Foto bersama di aula','Peserta di halaman','Pembawa acara di panggung','Tim di tangga','Sesi bincang-bincang','Kelompok dengan poster','Foto di taman','Penyerahan penghargaan','Diskusi di kampus','Swafoto bersama di aula','Peserta di auditorium']
+const thumbs=document.createElement('div')
+thumbs.className='thumbs'
+$('.album').append(thumbs)
+const deck=$('.deck'), viewer=$('dialog')
+let selected=0
+const cards=gallery.map((file,i)=>{
+ const y=['68%','59%','54%','55%','48%','68%','55%'][i]||'50%'
+ const caption=captions[i]
+ const thumb=document.createElement('button')
+ thumb.innerHTML='<img loading="lazy" alt="'+caption+'" src="assets/'+file+'">'
+ thumb.onclick=()=>{viewer.showModal();showFrame(i)}
+ thumbs.append(thumb)
+ const card=document.createElement('button')
+ card.className='print'
+ card.innerHTML='<img loading="lazy" src="assets/'+file+'" alt="'+caption+'" style="object-position:center '+y+'">'
+ card.onclick=()=>{
+  if(i!==selected)return showFrame(i)
+  viewer.showModal()
+  showFrame(i)
+ }
+ deck.append(card)
+ return card
+})
+function showFrame(i){
+ const count=gallery.length
+ selected=(i+count)%count
+ cards.forEach((card,j)=>{
+  const d=(j-selected+count)%count
+  card.dataset.place=d===0?'front':d===1?'right':d===count-1?'left':'hidden'
+  card.inert=card.dataset.place==='hidden'
+  card.tabIndex=d===0?0:-1
+  card.setAttribute('aria-label',(englishAlbum?(d===0?'Enlarge ':'View '):(d===0?'Perbesar ':'Lihat '))+captions[j])
+ })
+ const file=gallery[selected]
+ Array.from(thumbs.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===selected))
+ for(const out of all('.selector output'))out.value=String(selected+1).padStart(2,'0')+' / '+count
+ if(viewer.open){
+  $('dialog img').src='assets/'+file
+  $('dialog img').alt=captions[selected]
+  viewer.dispatchEvent(new CustomEvent('framechange',{detail:selected}))
+ }
+}
+document.addEventListener('selectPhoto',e=>showFrame(e.detail))
+for(const area of [$('.album'),viewer]){
+ area.querySelector('.selector button:first-child').onclick=()=>showFrame(selected-1)
+ area.querySelector('.selector button:last-child').onclick=()=>showFrame(selected+1)
+ area.onkeydown=e=>{
+  if(e.target.matches('input'))return
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+  e.preventDefault()
+  showFrame(selected+(e.key==='ArrowLeft'?-1:1))
+  if(deck.contains(e.target))cards[selected].focus({preventScroll:true})
+ }
+ let start
+ area.addEventListener('touchstart',e=>start=e.touches[0].clientX,{passive:true})
+ area.addEventListener('touchend',e=>{
+  if(e.target.matches('input'))return
+  const dx=e.changedTouches[0].clientX-start
+  if(Math.abs(dx)>55)showFrame(selected-Math.sign(dx))
+ },{passive:true})
+}
+$('.close').onclick=()=>viewer.close()
+viewer.onclose=()=>cards[selected].focus({preventScroll:true})
+viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
+showFrame(Math.max(0,gallery.findIndex(file=>file.split(".")[0]===location.hash.slice(1))))
+
+}
+// Tilt each panel around its own center, with a separate layer for foreground art.
+const motion=matchMedia('(prefers-reduced-motion: no-preference) and (pointer:fine)')
+for(const panel of all('.art,.cert,.identity,h1 strong')){
+ panel.addEventListener('pointermove',e=>{
+  if(!motion.matches)return
+  const box=panel.getBoundingClientRect()
+  const x=(e.clientX-box.left)/box.width-.5,y=(e.clientY-box.top)/box.height-.5
+  panel.style.setProperty('--pitch',(-y*14)+'deg')
+  panel.style.setProperty('--yaw',(x*18)+'deg')
+  panel.style.setProperty('--shine',(50+x*90)+'%')
+ })
+ panel.addEventListener('pointerleave',()=>{
+  for(const name of ['--pitch','--yaw','--shine'])panel.style.removeProperty(name)
+ })
+}
+
+if($('#tentang')){
+ const photo=$('.bio img'),card=document.createElement('figure')
+ card.className='identity'
+ photo.replaceWith(card)
+ card.append(photo)
+ card.insertAdjacentHTML('beforeend','<figcaption><small>TEKNOLOGI INFORMASI · 2024</small><strong>Azriel Raihan<br>Eldova Hartoto</strong>Fakultas Informatika<br>Telkom University</figcaption>')
+}
+if($('#skill')){
+ const tree=$('.skills'),items=[...tree.children].map(el=>el.textContent)
+ const notes=['Antarmuka Apprentice.ly dan SewaKit.','Pengelolaan akun dan akses admin di SewaKit.','Fungsi, struktur data, dan pengolahan CSV di Samsung Innovation Campus.','Alur persetujuan lamaran magang di Apprentice.ly dengan Spring Boot.','Basis data relasional untuk Apprentice.ly dan SewaKit.','Menyusun tabel, relasi, dan kueri untuk mengelola data aplikasi.','Autentikasi pengguna melalui API Laravel di SewaKit.','Menghubungkan aplikasi Java ke basis data dan menjalankan kueri SQL.','Memimpin persiapan dan pelaksanaan MEGABIT 9.0.','Membagi tugas tim acara IT Connect dan menyelaraskan sesi dengan pemateri.','Menjelaskan aturan dan memandu permainan peserta MEGABIT 8.0.','Merancang mekanisme permainan dan kebutuhan properti untuk Battle of Faculties.','Menyatukan warna, tipografi, dan komposisi agar identitas visual konsisten.']
+ tree.insertAdjacentHTML('beforebegin','<div class="insight" aria-live="polite"></div>')
+ const render=()=>{
+  const chosen=[...tree.children].map(el=>el.textContent)
+  tree.replaceChildren()
+  ;['Aplikasi','Data & API','Organisasi','Desain'].forEach((title,k)=>{
+   const group=items.slice(k*4,k*4+4).filter(t=>chosen.includes(t))
+   if(!group.length)return
+   const col=document.createElement('div')
+   col.className='branch'
+   col.innerHTML='<h3>'+title+'</h3>'
+   tree.append(col)
+   for(const item of group){
+    const node=document.createElement('button'),i=items.indexOf(item)
+    node.textContent=item
+    node.onclick=()=>{
+     for(const b of all('.branch button'))b.setAttribute('aria-pressed',b===node)
+     $('.insight').innerHTML='<div><b>'+item+'</b><p>'+notes[i]+'</p></div><a href="'+(i===2?'sertifikat':i<8?'proyek':i===12?'index':'pengalaman')+'.html">Lihat contoh ↗</a>'
+    }
+    col.append(node)
+   }
+  })
+  $('.branch button').click()
+ }
+ for(const btn of all('.controls button'))btn.addEventListener('click',render)
+ render()
+}
+if($('#pengalaman')){
+ const shots=['hmit.webp','bof.jpg','megabit.jpg',null,'ept.jpg']
+ const timeline=$('.events'),rows=[...timeline.children]
+ rows.reverse().forEach((row,i)=>{
+  const shot=shots[7-i]
+  if(shot)row.insertAdjacentHTML('beforeend','<a class="moment" href="galeri.html#'+shot.split('.')[0]+'"><img loading="lazy" src="assets/'+shot+'" alt="Dokumentasi '+row.querySelector('b').textContent+'"><span>Lihat di galeri ↗</span></a>')
+  if(i===0||i===2)timeline.insertAdjacentHTML('beforeend','<h3>'+(i===0?'2025':'2026')+'</h3>')
+  timeline.append(row)
+ })
+ rows[7].open=true
+}
+if($('#proyek')){
+ const modal=document.createElement('dialog')
+ modal.innerHTML='<button class="close" aria-label="Tutup pratinjau">×</button><img alt="">'
+ document.body.append(modal)
+ modal.onclick=e=>{if(e.target===modal||e.target.closest('button'))modal.close()}
+ all('.cover').forEach((cover,i)=>{
+  const title=cover.textContent,src='assets/'+(i?'sewakit':'apprentice')+'.png'
+  cover.innerHTML='<button class="laptop" aria-label="Perbesar tampilan '+title+'"><img src="'+src+'" alt="Beranda '+title+'"><i></i></button><label>Putar <input type="range" min="-40" max="40" value="'+(i?14:-14)+'" aria-label="Putar laptop '+title+'"></label>'
+  cover.nextElementSibling.insertAdjacentHTML('afterbegin','<h3>'+title+'</h3>')
+  const slider=cover.querySelector('input'),device=cover.querySelector('button')
+  slider.oninput=()=>device.style.setProperty('--turn',slider.value+'deg')
+  slider.oninput()
+  device.onclick=()=>{
+   modal.querySelector('img').src=src
+   modal.querySelector('img').alt=tr('Beranda ','Home page · ')+title
+   modal.showModal()
+  }
+ })
+}
+
+// Project a cloud of gold particles at different depths behind the content.
+{
+ const canvas=document.createElement('canvas')
+ canvas.id='dust'
+ canvas.setAttribute('aria-hidden','true')
+ document.body.prepend(canvas)
+ const ctx=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ const stars=Array.from({length:170},()=>({x:Math.random()-.5,y:Math.random(),z:.45+Math.random()*1.6}))
+ let x=0,y=0,tx=0,ty=0,last=-100,frame
+ function paint(time){
+  if(time-last>32||reduce.matches){
+   last=time
+   x+=(tx-x)*.05;y+=(ty-y)*.05
+   const w=canvas.width,h=canvas.height
+   ctx.clearRect(0,0,w,h)
+   ctx.fillStyle='#ffe09a'
+   for(const star of stars){
+    const z=star.z
+    const sx=w/2+(star.x*w*1.75+x*52)/z
+    const sy=((star.y+1-time*.000012/z)%1+1)%1*h+y*42/z
+    ctx.globalAlpha=.38/z
+    ctx.beginPath();ctx.arc(sx,sy,1.25/z,0,2*Math.PI);ctx.fill()
+   }
+  }
+  if(!reduce.matches)frame=requestAnimationFrame(paint)
+ }
+ function reset(){
+  cancelAnimationFrame(frame)
+  canvas.width=innerWidth;canvas.height=innerHeight
+  last=-100
+  paint(reduce.matches?0:performance.now())
+ }
+ addEventListener('pointermove',e=>{tx=.5-e.clientX/innerWidth;ty=.5-e.clientY/innerHeight})
+ addEventListener('resize',reset)
+ reduce.addEventListener('change',reset)
+ reset()
+}
+
+
+

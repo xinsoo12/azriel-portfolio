@@ -1,0 +1,16 @@
+@media (any-pointer:fine) and (forced-colors:none){
+  html,body,dialog,button:disabled,.portraitLens:disabled{
+    cursor:url("assets/gold-arrow.png") 3 2,default
+  }
+  a[href],button:enabled,summary,.transport input,.filmControls input{
+    cursor:url("assets/gold-hand.png") 13 2,pointer
+  }
+  button.laptop:enabled,button.print[data-place=front]{
+    cursor:url("assets/gold-zoom.png") 13 13,zoom-in
+  }
+  button.portraitLens:enabled{cursor:url("assets/gold-aim.png") 17 17,crosshair}
+  .spin,.spin:active,input[type=range]{
+    cursor:url("assets/gold-drag.png") 17 17,ew-resize
+  }
+  .halo:after{border-color:#ffd567;box-shadow:0 0 12px #ffb82999,inset 0 0 5px #ffd56c55}
+}
