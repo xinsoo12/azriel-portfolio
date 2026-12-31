@@ -37,7 +37,7 @@
  let lines=''
  branches.forEach((index,i)=>{
   const [x,y]=ends[i],side=x<50?-1:1,up=y<50?-1:1
-  const b=create('button','branchTicket','<small>'+tr('BAB','CHAPTER')+' 0'+(index+1)+'</small><b>'+chapters[index][0]+'</b><span>'+[chapters[0][1],chapters[1][1],tr('Acara & prestasi','Events & awards'),tr('Dua aplikasi','Two apps')][i]+'</span>')
+  const b=create('button','branchTicket','<small>'+tr('BAB','CHAPTER')+' '+['01','02','03–04','05–07'][i]+'</small><b>'+chapters[index][0]+'</b><span>'+[chapters[0][1],chapters[1][1],tr('Acara & prestasi','Events & awards'),tr('Aplikasi & epilog','Apps & epilogue')][i]+'</span>')
   b.style.left=x+'%';b.style.top=y+'%';field.append(b)
   b.onclick=()=>openStory(index)
   for(let j=-7;j<=7;j++){

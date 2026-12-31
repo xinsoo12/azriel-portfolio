@@ -48,7 +48,8 @@
 .playlist button{display:block;padding:8px 8px 12px;border-radius:8px}
 .playlist small{display:inline-block;margin:12px 10px 0 4px}
 .playlist [aria-pressed=true]{outline:1px solid var(--gold);box-shadow:0 0 16px #ffe28d22}
-.houseDark .feature{z-index:20;box-shadow:0 0 0 200vmax #000e}
+.houseDark .pager:before{content:"";position:fixed;inset:0;background:#000e;pointer-events:none;z-index:18}
+.houseDark .feature{z-index:20}
 .houseDark .cinemaSign{opacity:.35}
 @media(max-width:600px){
  .playlist{grid-template-columns:1fr}
