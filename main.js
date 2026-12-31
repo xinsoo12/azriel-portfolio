@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s)
 const all=s=>document.querySelectorAll(s)
-const profiles={GitHub:'github.com/xinsoo12',LinkedIn:'www.linkedin.com/in/azriel-eldova',Instagram:'www.instagram.com/zrleldov',WhatsApp:'wa.me/6281317968775'}
+const profiles={GitHub:'github.com/xinsoo12',LinkedIn:'www.linkedin.com/in/azriel-eldova',Instagram:'www.instagram.com/zrleldov'}
 for(const el of all('.social')) for(const [name,url] of Object.entries(profiles)){
  el.innerHTML+='<a aria-label="'+name+'" title="'+name+'" href="https://'+url+'"><img alt="" src="assets/'+name+'.svg"></a>'
 }

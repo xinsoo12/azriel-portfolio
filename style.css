@@ -220,6 +220,7 @@ nav a[aria-current]:after,nav a:hover:after{transform:scaleX(1)}
 .pager a:hover{text-decoration:underline}
 .channels{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
 .channels a{display:flex;gap:20px;align-items:center;background:linear-gradient(135deg,#104632,#06271c);border:var(--edge);padding:25px;box-shadow:0 5px #59411c;transition:transform .25s}
+.channels a:last-child:nth-child(odd){grid-column:1/-1}
 .channels a:hover{transform:translateY(-5px)}
 .channels img{width:48px;background:var(--metal);padding:10px;border-radius:50%}
 .channels span{margin-left:auto;font-size:24px;color:var(--gold)}
