@@ -200,6 +200,7 @@ function endMovie(){
  if(opening.open)cinemaWay.focus({preventScroll:true})
 }
 function runTrailer(){
+ if(position>=Number(scrub.max)-.02){endMovie();return}
  const attempt=++serial
  rolling=true;labels()
  const intro=position<lead
@@ -215,6 +216,7 @@ function runTrailer(){
    }
   }else{
    position=lead+movie.currentTime
+   if(movie.ended||position>=Number(scrub.max)-.02){endMovie();return}
    if(!movie.seeking&&movie.readyState>=2&&Math.abs(score.currentTime-position)>.25)score.currentTime=position
   }
   paintTrailer()
@@ -243,6 +245,7 @@ scrub.oninput=()=>{
  const resume=rolling
  halt()
  position=Number(scrub.value)
+ if(position>=Number(scrub.max)-.01){endMovie();return}
  movie.currentTime=Math.max(0,position-lead)
  paintTrailer()
  if(resume)runTrailer()
@@ -257,6 +260,7 @@ function startMovie(){
  movie.muted=true
  movie.preload='auto'
  if(!movie.hasAttribute('src')||movie.error)movie.src='assets/film3.mp4'
+ else movie.load()
  if(score.error)score.load()
  movie.currentTime=0
  slate.hidden=false;paintTrailer()
