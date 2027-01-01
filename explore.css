@@ -104,10 +104,10 @@ body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:7;opaci
 @media(max-width:740px){.pageArt:before{background-position:var(--pos) 14%}}
 @media(min-width:741px) and (max-width:970px){.book .pageArt{min-height:0}}
 
-.cast .roleArt{height:auto;aspect-ratio:3/4;min-width:0;width:100%}
-.roleArt.art0:before{background:url(assets/hmit-dev.webp) center/cover no-repeat}
-.roleArt.art2:before{background:url(assets/hmit-creative.webp) center/cover no-repeat}
-.roleArt.art1:before{background:url(assets/leader-glance.webp) center 20%/cover no-repeat}
+.cast .roleArt{height:auto;aspect-ratio:2/3;min-width:0;width:100%}
+.roleArt.art0:before{background:url(assets/az-dev-v6.webp) center top/cover no-repeat}
+.roleArt.art2:before{background:url(assets/az-creative-v6.webp) center top/cover no-repeat}
+.roleArt.art1:before{background:url(assets/az-leader-v6.webp) center top/cover no-repeat}
 .cast .roleArt:after{background:linear-gradient(transparent 65%,#010805ed)}
 .pageArt.art1:before{background:url(assets/hmit-mic.webp) center 26%/cover no-repeat}
 @media(max-width:740px){
@@ -119,8 +119,8 @@ body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:7;opaci
 
 @media(max-width:740px){
  .cast .roleArt{aspect-ratio:3/5;background:#010805}
- .cast .roleArt:is(.art0,.art2):before{background-size:100% auto;background-position:top}
- .cast .roleArt:after{background:linear-gradient(transparent 58%,#010805 80%)}
+ .cast .roleArt:before{background-size:100% auto;background-position:top}
+ .cast .roleArt:after{background:linear-gradient(transparent 68%,#010805 90%)}
  .cast .roleArt span{font-size:11px;padding:1px 3px;top:2px;left:2px}
  .cast .roleArt strong{font-size:4vw}
 }
