@@ -1,5 +1,5 @@
 // A separate cache for this project on the shared GitHub Pages origin.
-const prefix='azriel-portfolio-',version=prefix+'universe-1'
+const prefix='azriel-portfolio-',version=prefix+'universe-2'
 const rootURL=new URL('./',self.location.href)
 const pages='index tentang skill proyek pengalaman galeri sertifikat kontak recruiter 404'.split(' ').map(s=>s+'.html')
 const components='main language plus style opening cinema cursor epilogue explore extras realm studio videos universe'.split(' ')

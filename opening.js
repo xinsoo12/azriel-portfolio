@@ -253,7 +253,7 @@ function startMovie(){
  scene.hidden=true;prologue.hidden=true;trailer.hidden=false
  overture.start()
  opening.classList.add('hasMovie')
- opening.setAttribute('aria-label','MEGABIT 9.0')
+ opening.setAttribute('aria-label','AZRIEL · One Life, Many Timelines')
  opening.removeAttribute('aria-labelledby')
  movie.muted=true
  movie.preload='auto'
@@ -301,7 +301,7 @@ const overture=(()=>{
  const layer=document.createElement('section')
  layer.className='azReel'
  layer.hidden=true
- layer.innerHTML='<canvas aria-hidden="true"></canvas><div class="azEdition">AZ CINEMA &nbsp; ✦ &nbsp; MEGABIT 9.0</div><p lang="en">“This is my glorious purpose.”</p><div class="azDeck"><button></button><button></button></div>'
+ layer.innerHTML='<canvas aria-hidden="true"></canvas><div class="azEdition" lang="en">ONE LIFE &nbsp; ✦ &nbsp; MANY TIMELINES</div><p lang="en">“This is my glorious purpose.”</p><div class="azDeck"><button></button><button></button></div>'
  opening.append(layer)
  const canvas=layer.querySelector('canvas'),ctx=canvas.getContext('2d')
  const [play,next]=layer.querySelectorAll('button')
@@ -498,7 +498,7 @@ const overture=(()=>{
  function show(){
   prologue.hidden=true
   opening.removeAttribute('aria-labelledby')
-  opening.setAttribute('aria-label','AZRIEL × MEGABIT 9.0')
+  opening.setAttribute('aria-label','AZRIEL · One Life, Many Timelines')
   opening.classList.add('showReel')
   layer.hidden=false;layer.querySelector('.azDeck').hidden=false
   poster=true;time=0
