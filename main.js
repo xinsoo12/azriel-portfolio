@@ -206,7 +206,7 @@ if($('#proyek')){
  modal.onclick=e=>{if(e.target===modal||e.target.closest('button'))modal.close()}
  all('.cover').forEach((cover,i)=>{
   const title=cover.textContent,src='assets/'+(i?'sewakit':'apprentice')+'.png'
-  cover.innerHTML='<button class="laptop" aria-label="Perbesar tampilan '+title+'"><img src="'+src+'" alt="Beranda '+title+'"><i></i></button><label>Putar <input type="range" min="-40" max="40" value="'+(i?14:-14)+'" aria-label="Putar laptop '+title+'"></label>'
+  cover.innerHTML='<button class="laptop" aria-label="Perbesar tampilan '+title+'"><img loading="lazy" decoding="async" src="'+src+'" alt="Beranda '+title+'"><i></i></button><label>Putar <input type="range" min="-40" max="40" value="'+(i?14:-14)+'" aria-label="Putar laptop '+title+'"></label>'
   cover.nextElementSibling.insertAdjacentHTML('afterbegin','<h3>'+title+'</h3>')
   const slider=cover.querySelector('input'),device=cover.querySelector('button')
   slider.oninput=()=>device.style.setProperty('--turn',slider.value+'deg')
@@ -282,4 +282,5 @@ for(const panel of all('.art,.cert,.identity,.channels a,.branch button,h1 stron
   for(const name of ['--pitch','--yaw','--shine'])panel.style.removeProperty(name)
  })
 }
+
 

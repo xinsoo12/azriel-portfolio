@@ -21,6 +21,11 @@ search.setAttribute('aria-label',search.placeholder)
 const results=menuBody.querySelector('.results')
 const modes=menuBody.querySelector('.modes')
 const choices=[
+ ['index.html#cut','Director’s Cut','film perjalanan journey'],
+ ['proyek.html#playground','Project Playground','simulasi demo apprentice sewa'],
+ ['skill.html#radar','Skill Radar','teknologi pengalaman'],
+ ['tentang.html#roadmap','Roadmap 2027','target belajar'],
+
  ['index.html#journey',tr('Lini masa Azriel','Azriel’s timeline'),'tahun timeline perjalanan'],
  ['galeri.html#behind',tr('Di balik layar','Behind the scenes'),'bts behind the scenes'],
  ['index.html#finale',tr('Tonton epilog','Watch epilogue'),'loki hope ending credits'],
@@ -255,8 +260,9 @@ function direct(){
  const key=location.hash
  if(key==='#comic')$('.roleTitle button')?.click()
  if(key==='#credits')$('.creditsBtn')?.click()
- if(['#stories','#world','#guestbook','#roles','#idcard'].includes(key))$(key)?.scrollIntoView()
+ if(['#stories','#world','#guestbook','#roles','#idcard','#journey','#behind','#playground','#roadmap','#radar'].includes(key))$(key)?.scrollIntoView()
 }
 addEventListener('hashchange',direct)
 direct()
 })()
+

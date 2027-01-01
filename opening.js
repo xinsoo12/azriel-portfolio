@@ -489,6 +489,7 @@ const overture=(()=>{
   }
  }
  function start(){
+  images.forEach((img,i)=>{if(!img.hasAttribute('src'))img.src='assets/'+names[i]+'.jpg'})
   poster=false
   layer.querySelector('.azDeck').hidden=true
   layer.hidden=false
@@ -505,9 +506,9 @@ const overture=(()=>{
    const img=new Image()
    img.decoding='async';img.fetchPriority=[0,2,3,5,7,10,11].includes(i)?'auto':'low'
    images.push(img);img.onload=()=>{if(!rolling)renderReel()}
-   img.src='assets/'+name+'.jpg'
+   if([2,3,5,7,11,10].includes(i))img.src='assets/'+name+'.jpg'
   })
-  score.preload='metadata'
+  score.preload='none'
   words();resize();play.focus({preventScroll:true})
  }
  play.onclick=startMovie
@@ -566,7 +567,7 @@ reduced.addEventListener('change',landscape)
 replay.onclick=showOpening
 let opened=false
 try{opened=sessionStorage.getItem('az-film-3')==='seen'}catch{}
-if(location.hash==='#intro'||(!opened&&(!location.hash||location.hash==='#beranda')))showOpening()
+if(navigator.onLine&&(location.hash==='#intro'||(!opened&&(!location.hash||location.hash==='#beranda'))))showOpening()
 addEventListener('hashchange',()=>{if(location.hash==='#intro')showOpening()})
 
 
@@ -576,7 +577,7 @@ const lens=document.createElement('button')
 lens.className='portraitLens'
 portrait.replaceWith(lens)
 lens.append(portrait)
-lens.insertAdjacentHTML('beforeend','<img src="assets/loki.png" alt="" class="ink" draggable="false"><span></span>')
+lens.insertAdjacentHTML('beforeend','<img decoding="async" loading="lazy" fetchpriority="low" src="assets/loki.png" alt="" class="ink" draggable="false"><span></span>')
 portrait.draggable=false
 let fixed=false,origin=null,drag=false
 function setPortrait(on){
@@ -618,4 +619,5 @@ function resetLens(){
 }
 new MutationObserver(resetLens).observe(portrait,{attributes:true,attributeFilter:['src']})
 resetLens()
+
 

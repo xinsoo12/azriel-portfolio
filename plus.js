@@ -74,6 +74,11 @@ document.addEventListener('click',e=>{
  if($('.gate'))return
  document.body.insertAdjacentHTML('beforeend','<div class="gate" aria-hidden="true"></div>')
  const gate=$('.gate')
+ for(let i=0;i<5;i++){
+  const ring=document.createElement('i')
+  ring.style.setProperty('--delay',(-i*68)+'ms')
+  gate.append(ring)
+ }
  gate.style.setProperty('--gx',(e.clientX||innerWidth/2)+'px')
  gate.style.setProperty('--gy',(e.clientY||innerHeight/2)+'px')
  setTimeout(()=>location.assign(a.href),465)
@@ -252,6 +257,7 @@ if(en){
   el.setAttribute('aria-label',labels[label]||label.replace('Perbesar tampilan','Enlarge').replace('Putar laptop','Rotate laptop'))
  }
 }
+
 
 
 

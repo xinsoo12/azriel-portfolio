@@ -1,0 +1,55 @@
+/* Light follows local time. Keep the foreground legible in every universe. */
+:root{--sky:#0f4060;--ray:#9edbff}
+:root[data-light=dawn]{--sky:#8b5127;--ray:#ffdd99}
+:root[data-light=day]{--sky:#126c60;--ray:#afffe0}
+:root[data-light=sunset]{--sky:#743347;--ray:#ffc398}
+html.uxPrism{--sky:#492983;--ray:#78ffef;--gold:#94ffed;--metal:linear-gradient(120deg,#66eddf,#f4dbff,#cf9aff)}
+html[data-light] .studioBar{background:linear-gradient(110deg,#00150f,var(--sky),#071510)}
+html[data-light] #beranda{background-image:radial-gradient(ellipse at 84% 20%,color-mix(in srgb,var(--sky) 62%,transparent),transparent 64%)}
+html.uxPrism body{background:linear-gradient(140deg,#11092c,#072935) fixed}
+html.uxSlow .studioBar{box-shadow:0 0 36px var(--ray)}
+header .logo{-webkit-touch-callout:none;user-select:none}
+.studioBar .uxSky{font:600 11px Jakarta;color:var(--ray);margin-left:14px}
+.uxPanel{margin-block:36px;padding:clamp(18px,3vw,38px);color:#effbf6;background:radial-gradient(ellipse at top right,var(--sky),transparent 65%),#051c19;border:1px solid #caa46777;border-radius:18px;min-width:0;overflow-wrap:anywhere}
+.uxPanel>small,.uxScene small{font:800 11px/1.6 Jakarta;letter-spacing:.19em;color:#ffe0a0}
+.uxPanel h3,.uxScene h2{margin:12px 0;color:#ffedc7;font:400 clamp(28px,4vw,52px)/1.12 Georgia,serif;text-transform:none;letter-spacing:-.03em}
+.uxPanel p,.uxScene p{font:500 clamp(14px,1.3vw,18px)/1.65 Jakarta;color:#ecf6f2;margin:14px 0;max-width:70ch}
+.uxKeys,.uxControls,.treeFoot{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.uxKeys{margin-top:16px}
+.uxPanel button,.uxCut button,.uxKeys .endLink,.treeFoot .endLink{font:700 13px/1.35 Jakarta;color:#ffe0aa;padding:11px 16px;max-width:100%;white-space:normal;background:#071a17;border:1px solid #ad9059;border-radius:24px}
+.uxPanel button[aria-pressed=true],.uxCut button:hover,.uxPanel button:enabled:hover,.uxKeys .endLink:hover{color:#061c16;background:var(--metal)}
+.uxPanel button:disabled,.uxCut button:disabled{opacity:.55;cursor:default}
+.uxPanel a{color:#ffdf96;text-decoration:underline;text-underline-offset:4px}
+.uxDemo{margin-top:20px;padding:15px;border-top:1px solid #b9d7cb55}
+.uxGoal{border:0;border-top:1px solid #ffeac54d;background:none;padding:12px 0}
+.uxGoal summary{color:#ffe0a2;font-weight:700}
+.uxRadar{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);align-items:center;gap:16px}
+.uxRadar svg{display:block;width:100%;height:auto;max-width:320px;margin:auto;overflow:visible}
+.uxRadar polygon{stroke:#dfc7848c;fill:#10463550}
+.uxRadar .uxShape{fill:#4affa541;stroke:#85ffcc;stroke-width:1.8}
+.uxRadar circle{fill:#eec387}
+.uxRadar .uxSelected{stroke:#ffdc8c;stroke-width:3;fill:white}
+.uxRadar text{font:700 10px Jakarta;fill:white;text-anchor:middle}
+.uxStatus{display:block;width:100%;font-size:12px;color:#ffe4be;line-height:1.5}
+dialog.uxCut[open]{display:grid;position:fixed;inset:0;margin:0;padding:0;border:0;border-radius:0;width:100vw;height:100dvh;max-height:none;max-width:none;background:#020908;grid-template-rows:minmax(0,1fr) auto 4px;overflow:hidden}
+dialog.uxCut::backdrop{background:#020908}
+.uxCut .uxClose{position:absolute;top:14px;right:16px;z-index:3;font-size:22px;line-height:1;padding:10px 14px}
+.uxScene{position:relative;overflow:hidden;isolation:isolate;display:grid;align-items:end}
+.uxCut .uxScene img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;object-position:50% 49%;z-index:-2;border:0;border-radius:0}
+.uxScene:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#020908 0%,#020908bf 26%,transparent 78%)}
+.uxScene>div{padding:24px 7vw;max-height:100%;overflow:auto;text-shadow:0 2px 5px #000}
+.uxScene h2{font-size:clamp(30px,6vw,74px)}
+.uxControls{justify-content:center;padding:12px 5px max(12px,env(safe-area-inset-bottom))}
+.uxCut progress{display:block;width:100%;height:4px;accent-color:var(--gold)}
+.uxFracture{position:fixed;z-index:990;pointer-events:none}
+.uxFracture i{position:absolute;width:110px;height:2px;background:linear-gradient(90deg,#fff9cd,var(--ray),transparent);transform-origin:left;animation:splitTime .76s both;box-shadow:0 0 9px var(--ray)}
+.uxFracture i:nth-child(1){rotate:193deg}.uxFracture i:nth-child(2){rotate:225deg}.uxFracture i:nth-child(3){rotate:267deg}.uxFracture i:nth-child(4){rotate:313deg}.uxFracture i:nth-child(5){rotate:26deg}.uxFracture i:nth-child(6){rotate:97deg}.uxFracture i:nth-child(7){rotate:155deg}
+@keyframes splitTime{from{scale:0 1}50%{opacity:1}to{scale:1.4 1;opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.quiet) body div.gate{perspective:620px;overflow:hidden;background:#020e0e;animation:uxEnter .46s both}
+ html:not(.quiet) body .gate i{position:absolute;inset:0;margin:auto;width:72vmin;height:72vmin;border-radius:50%;border:3px double var(--ray);box-shadow:0 0 24px var(--sky),inset 0 0 18px var(--gold);animation:uxTunnel .48s ease-in both;animation-delay:var(--delay)}
+}
+@keyframes uxEnter{from{opacity:0}60%,to{opacity:1}}
+@keyframes uxTunnel{from{transform:translateZ(-880px) rotateY(48deg);opacity:0}35%{opacity:1}to{transform:translateZ(560px) rotateY(0)}}
+@media(max-width:720px){.uxRadar{grid-template-columns:minmax(0,1fr)}.uxRadar svg{max-width:232px}.uxRadar .uxKeys{margin:0}.studioBar .uxSky{display:none}.uxPanel button,.uxKeys .endLink{padding:10px 12px;font-size:12px}}
+@media(max-height:450px){.uxScene>div{padding:6px 65px 6px 22px}.uxScene p,.uxScene h2{margin:5px 0}.uxScene h2{font-size:26px}}
