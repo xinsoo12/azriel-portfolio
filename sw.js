@@ -1,9 +1,9 @@
 // A separate cache for this project on the shared GitHub Pages origin.
-const prefix='azriel-portfolio-',version=prefix+'universe-2'
+const prefix='azriel-portfolio-',version=prefix+'universe-3'
 const rootURL=new URL('./',self.location.href)
 const pages='index tentang skill proyek pengalaman galeri sertifikat kontak recruiter 404'.split(' ').map(s=>s+'.html')
 const components='main language plus style opening cinema cursor epilogue explore extras realm studio videos universe'.split(' ')
-const core=[...pages,'manifest.webmanifest','icon-192.png','icon-512.png','assets/body.woff2','assets/title.woff2','assets/cv.pdf','assets/azriel.png']
+const core=[...pages,'assets/leader-hmit.webp','assets/hmit-mic.webp','manifest.webmanifest','icon-192.png','icon-512.png','assets/body.woff2','assets/title.woff2','assets/cv.pdf','assets/azriel.png']
 for(const n of components){
  if(!['cursor','style'].includes(n))core.push(n+'.js')
  if(!['language','main'].includes(n))core.push(n+'.css')

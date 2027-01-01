@@ -103,3 +103,13 @@ body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:7;opaci
 .quiet .techRibbon{overflow:auto}
 @media(max-width:740px){.pageArt:before{background-position:var(--pos) 14%}}
 @media(min-width:741px) and (max-width:970px){.book .pageArt{min-height:0}}
+
+.roleArt.art1:before{background:url(assets/leader-hmit.webp) center 23%/cover no-repeat}
+.roleArt.art1:after{background:linear-gradient(transparent 65%,#010805ed)}
+.pageArt.art1:before{background:url(assets/hmit-mic.webp) center 26%/cover no-repeat}
+@media(max-width:740px){
+ .pageArt.art1:before{background-size:auto 175%;background-position:center 17%;background-color:#170c06}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.quiet):not(.lightSite) .roleArt.art1[aria-pressed=true]{transform:perspective(850px) translateY(-4px) rotateX(4deg);box-shadow:0 10px 0 #07150f,0 15px 26px #0008}
+}
