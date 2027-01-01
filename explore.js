@@ -147,11 +147,14 @@ if($('#beranda')){
  [tr('Pemimpin','Leader'),tr('Saya mulai sebagai pembawa acara permainan di MEGABIT 8.0. Setahun kemudian, saya memimpin panitia MEGABIT 9.0.','I started as a games host at MEGABIT 8.0. A year later, I chaired MEGABIT 9.0.'),'pengalaman.html',tr('Lihat pengalaman','See experience')],
  [tr('Kreator','Creative'),tr('Saya suka merancang konsep acara, permainan interaktif, dan identitas visual. Galeri ini merekam kegiatan yang saya ikuti bersama tim.','I enjoy designing events, interactive games and visual identities. The gallery captures moments from our team activities.'),'galeri.html',tr('Buka galeri','Open gallery')]
  ]
- profiles.forEach(([name,desc,page,cta],i)=>{
+ // Preserve saved profile IDs while displaying Creative before Leader.
+ const order=[0,2,1]
+ order.forEach((id,i)=>{
+  const [name,desc,page,cta]=profiles[id]
   const b=btn('roleArt art'+i,'<span>0'+(i+1)+'</span><strong>'+name+'</strong>')
   $('.cast').append(b)
   b.onclick=()=>{
-   try{sessionStorage.setItem('az-role',String(i))}catch{}
+   try{sessionStorage.setItem('az-role',String(id))}catch{}
    for(const a of all('.roleArt'))a.setAttribute('aria-pressed',a===b)
    $('.profileText').innerHTML='<p>'+desc+'</p><a href="'+page+'">'+cta+' ↗</a>'
    theme()
@@ -159,7 +162,7 @@ if($('#beranda')){
  })
  let role=0
  try{role=Number(sessionStorage.getItem('az-role'))}catch{}
- ;(all('.roleArt')[role]||$('.roleArt')).click()
+ ;(all('.roleArt')[order.indexOf(role)]||$('.roleArt')).click()
  const comic=panel('comic',tr('Komik Azriel','Azriel’s comic'))
  const book=el('div','book','<div class="pageArt"></div><div class="narration"><small></small><h3></h3><p></p><div class="bookNav"><button>←</button><button>→</button></div></div>')
  comic.append(book)
