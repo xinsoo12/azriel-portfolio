@@ -21,6 +21,8 @@ search.setAttribute('aria-label',search.placeholder)
 const results=menuBody.querySelector('.results')
 const modes=menuBody.querySelector('.modes')
 const choices=[
+ ['index.html#yggdrasil','Yggdrasil','pohon waktu tree'],
+ ['galeri.html#gallery3d','Multiverse Gallery','galeri 3d foto memories'],
  ['index.html#throne','The God of Stories','singgasana timeline throne'],
  ['index.html#cut','Director’s Cut','film perjalanan journey'],
  ['proyek.html#playground','Project Playground','simulasi demo apprentice sewa'],
@@ -264,7 +266,7 @@ function direct(){
  const key=location.hash
  if(key==='#comic')$('.roleTitle button')?.click()
  if(key==='#credits')$('.creditsBtn')?.click()
- if(['#throne','#stories','#world','#guestbook','#roles','#idcard','#journey','#behind','#playground','#roadmap','#radar'].includes(key))$(key)?.scrollIntoView()
+ if(['#yggdrasil','#gallery3d','#throne','#stories','#world','#guestbook','#roles','#idcard','#journey','#behind','#playground','#roadmap','#radar'].includes(key))$(key)?.scrollIntoView()
 }
 addEventListener('hashchange',direct)
 direct()

@@ -236,7 +236,9 @@ if($('#proyek')){
    last=time
    clock+=staticView?0:dt*(time<reverse?-7:1)
    const t=clock*.00035,w=canvas.width,h=canvas.height
-   const tint=colors[document.documentElement.dataset.cast]||colors[0]
+   const gold=document.documentElement.classList.contains('mvGold')
+   const variant=Number(document.documentElement.dataset.cast)||0
+   const tint=gold?'#ffdc5c':colors[variant]||colors[0]
    x+=(tx-x)*.1;y+=(ty-y)*.1
    scroll+=(scrollY-scroll)*.12
    const px=(.5-x)*w,py=(.5-y)*h
@@ -253,7 +255,7 @@ if($('#proyek')){
     }
     for(let i=0;i<(small?4:8);i++){
      const side=i%2?-1:1,depth=.45+i*.1
-     const color=i%3?tint:'#ffcf76'
+     const color=gold?(i%2?'#5fffb6':'#ffcd58'):(i%3?tint:'#ffcf76')
      const point=u=>{
       const a=w*(side<0?1-u:u)
       const b=h*(.51+side*(.31-i*.023)*Math.cos(u*4.4+t*.38+scroll*.00055)+Math.sin(u*7+t*.6)*.047)+y*depth*64
@@ -262,7 +264,7 @@ if($('#proyek')){
      }
      ctx.beginPath()
      for(let j=-2;j<=62;j++)ctx.lineTo(...point(j/60))
-     ctx.strokeStyle=color;ctx.globalAlpha=.17;ctx.lineWidth=depth;ctx.stroke()
+     ctx.strokeStyle=color;ctx.globalAlpha=gold?.34:.17;ctx.lineWidth=depth;ctx.stroke()
      ctx.globalAlpha=.032;ctx.lineWidth=6;ctx.stroke()
      const u=((t*.18+i*.31)%1+1)%1
      const [a,b]=point(u)
@@ -284,11 +286,15 @@ if($('#proyek')){
      ctx.strokeStyle='#ffe398';ctx.lineWidth=2;ctx.globalAlpha=.55;ctx.stroke();ctx.restore()
     })
    }
-   ctx.fillStyle='#ffe09a'
+   ctx.fillStyle=gold?'#ffdc64':tint
    for(const {x:a,y:b,z} of stars.slice(0,small?50:145)){
     const sx=a*w+x*58*z,sy=((b-(t*.034+scroll*.00022)*z)%1+1)%1*h+y*48*z
     ctx.globalAlpha=.36*z
-    ctx.beginPath();ctx.arc(sx,sy,1.45*z,0,7);ctx.fill()
+    ctx.beginPath()
+    if(variant===1||gold){ctx.moveTo(sx,sy-3*z);ctx.lineTo(sx+1.4*z,sy);ctx.lineTo(sx,sy+3*z);ctx.lineTo(sx-1.4*z,sy)}
+    else if(variant===2)ctx.arc(sx,sy,1.7*z,0,7)
+    else ctx.rect(sx,sy,2*z,2*z)
+    ctx.fill()
    }
    ctx.restore()
   }

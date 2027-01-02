@@ -113,12 +113,12 @@
   sound.textContent=tr('Efek suara','Sound effects')+(enabled?' ✓':' ○')
   sound.setAttribute('aria-pressed',enabled)
  }
- function fx(long){
+ function fx(long,tick=false){
   if(!enabled||!window.AudioContext)return
   try{
    ac??=new AudioContext()
    if(ac.state==='suspended')ac.resume().catch(()=>{})
-   const d=long ? .35 : .11,t=ac.currentTime
+   const d=tick ? .046 : long ? .35 : .11,t=ac.currentTime
    const noise=ac.createBuffer(1,Math.ceil(d*ac.sampleRate),ac.sampleRate)
    const data=noise.getChannelData(0)
    for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1
@@ -137,7 +137,9 @@
  }
  sync();$('.modes').append(sound)
  document.addEventListener('click',e=>{
-  if(e.target.closest('.azDates button,.yearRail button,.years button,.azRelics button,.branch button,.azBts button,.azNote summary'))fx(false)
+  if(e.target.closest('.azDates button,.yearRail button,.years button,.mvRail button,.rotateControl button'))fx(false,true)
+  else if(e.target.closest('.mvUnlock,.mvUltra'))fx(true)
+  else if(e.target.closest('.cast .roleArt,.mvFrame,.azRelics button,.branch button,.azBts button,.azNote summary'))fx(false)
   else if(e.target.closest('.swatch')||e.target.closest('a')&&$('.gate'))fx(true)
  })
  theme()
