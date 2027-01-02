@@ -86,7 +86,7 @@ if(id){
  const swap=el('button','mvSwap')
  let illustrated=true
  function portrait(){
-  img.src=illustrated?'assets/az-dev-v6.webp':original[0]
+  img.src=illustrated?'assets/az-dev-v7.webp':original[0]
   img.alt=illustrated?t('Ilustrasi Azriel memakai jahim HMIT','Azriel wearing the HMIT jacket'):original[1]
   swap.textContent=illustrated?t('Lihat foto asli','View photo'):t('Lihat ilustrasi HMIT','View HMIT portrait')
  }

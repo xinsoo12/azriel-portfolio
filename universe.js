@@ -282,7 +282,7 @@
   '<path d="M-5 82Q35 59 65 67T108 33M-5 85Q27 63 56 71T110 50M0 39Q23 28 42 33T100 19"/><path fill="currentColor" d="M10 67l6 -11 -1 9zM83 45l8 -9 -4 11z"/>',
   '<path d="M0 15L14 26 9 40 27 57 0 76M27 57L44 64 40 80 53 87 49 100M100 24L91 37 93 50 78 58 86 72 69 81 72 100M78 58L63 63 54 59M14 26L28 19M86 72L100 70"/>'
  ]
- const art=['az-dev-v6','az-leader-v6','az-creative-v6']
+ const art=['az-dev-v7','az-leader-v7','az-creative-v7']
  function setCast(i){
   html.dataset.cast=i
   try{sessionStorage.setItem('az-tone',i)}catch{}
