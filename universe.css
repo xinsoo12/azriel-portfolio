@@ -53,3 +53,64 @@ dialog.uxCut::backdrop{background:#020908}
 @keyframes uxTunnel{from{transform:translateZ(-880px) rotateY(48deg);opacity:0}35%{opacity:1}to{transform:translateZ(560px) rotateY(0)}}
 @media(max-width:720px){.uxRadar{grid-template-columns:minmax(0,1fr)}.uxRadar svg{max-width:232px}.uxRadar .uxKeys{margin:0}.studioBar .uxSky{display:none}.uxPanel button,.uxKeys .endLink{padding:10px 12px;font-size:12px}}
 @media(max-height:450px){.uxScene>div{padding:6px 65px 6px 22px}.uxScene p,.uxScene h2{margin:5px 0}.uxScene h2{font-size:26px}}
+
+/* Branch lighting follows the selected role without overriding the palette controls. */
+:root{--azTone:#32eabd}
+:root[data-cast="1"]{--azTone:#ffbf49}
+:root[data-cast="2"]{--azTone:#c08afa}
+#dust{background:radial-gradient(ellipse at 12% 52%,color-mix(in srgb,var(--azTone) 17%,transparent),transparent 57%),radial-gradient(ellipse at 91% 28%,#10855a2a,transparent 48%)}
+.cast .roleArt{--accent:#5affcf;--hx:50%;--hy:40%}
+.cast .art1{--accent:#ffd06b}
+.cast .art2{--accent:#dfabff}
+.cast .roleArt[aria-pressed=true]{outline-color:var(--accent);box-shadow:0 8px 0 #06150e,0 0 32px color-mix(in srgb,var(--accent) 33%,transparent)}
+.azLayers,.azLayers>*{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.azLayers{z-index:-2;overflow:hidden}
+.azLayers img{object-fit:cover;object-position:top;opacity:0;transition:transform .24s,opacity .24s}
+.art0 .azLayers img{clip-path:polygon(39% 6%,57% 6%,69% 14%,65% 27%,92% 36%,100% 47%,93% 65%,72% 73%,0 74%,0 56%,15% 35%,38% 29%,33% 16%)}
+.art1 .azLayers img{clip-path:polygon(45% 2%,66% 1%,81% 12%,70% 30%,86% 43%,82% 75%,2% 75%,10% 44%,39% 26%)}
+.art2 .azLayers img{clip-path:polygon(0 60%,26% 49%,40% 49%,42% 40%,59% 36%,68% 52%,85% 55%,100% 69%,100% 86%,65% 76%,31% 70%,8% 70%)}
+.azLayers svg{color:var(--accent);fill:none;stroke:currentColor;stroke-width:.33;opacity:0;transition:opacity .25s;filter:drop-shadow(0 0 3px currentColor)}
+.azLayers text{fill:currentColor;stroke:none;font:6px monospace}
+.azLayers i{background:radial-gradient(circle at var(--hx) var(--hy),#fffbdb55,transparent 32%),linear-gradient(116deg,transparent 29%,#47ffec33 42%,#fff4 49%,#e18bff40 56%,transparent 70%);mix-blend-mode:screen;opacity:0}
+.azThrone{text-align:center;padding:70px 0 100px;scroll-margin-top:90px}
+.azThrone h2{margin:0 0 24px}
+.azSeat{position:relative;border:1px solid #b399565e;border-radius:18px;overflow:hidden;background:#02110f}
+.azSeat img{width:100%;height:auto;display:block}
+.azPaths a{position:absolute;display:flex;align-items:center;justify-content:center;gap:9px;top:30%;left:5%;border:1px solid #d1b674aa;padding:10px 17px;border-radius:30px;background:#02150ee8;color:#ffe096;box-shadow:0 0 18px #eab24427;font-size:clamp(13px,1.2vw,17px);font-weight:800}
+.azPaths a:nth-child(even){top:61%;left:10%}
+.azPaths a:nth-child(n+3){left:auto;right:5%}
+.azPaths a:last-child{right:10%}
+.azPaths a:before{content:'';width:7px;height:7px;border-radius:50%;background:#ffe393;box-shadow:0 0 10px #ffcc36}
+.azPaths a:is(:hover,:focus-visible){color:#051e12;background:#ffe59a;box-shadow:0 0 24px #ffdb6777}
+.azThrone blockquote{max-width:650px;margin:26px auto 0;text-wrap:balance;color:#fcecc7;font:italic clamp(18px,2vw,26px)/1.52 Georgia,serif}
+@media(min-width:741px){
+ .azSeat:before,.azSeat:after{content:'';position:absolute;top:31%;height:32%;width:18%;border-block:1px solid #ffd372aa;transform:skewY(23deg);left:15%;pointer-events:none}
+ .azSeat:after{left:auto;right:15%;transform:skewY(-23deg)}
+ .azPaths a{z-index:1}
+}
+@media(max-width:740px){
+ .azThrone{padding:44px 0 84px}
+ .azSeat img{height:clamp(245px,77vw,400px);object-fit:cover}
+ .azPaths{padding:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .azPaths a{position:static;min-height:44px;font-size:clamp(11px,3.35vw,15px);padding:6px 2px;gap:4px}
+ .azLayers{bottom:10%;height:90%}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.quiet,.lightSite) .cast .roleArt:is(:hover,:focus-visible,[aria-pressed=true]){
+  transform:perspective(850px) translateY(-5px) rotateX(var(--rx,2deg)) rotateY(var(--ry,0deg));
+  box-shadow:0 9px 0 #03130d,0 0 29px color-mix(in srgb,var(--accent) 30%,transparent)}
+ html:not(.quiet,.lightSite) .roleArt:is(:hover,:focus-visible,[aria-pressed=true]) .azLayers svg{opacity:.6}
+ html:not(.quiet,.lightSite) .roleArt:is(:hover,:focus-visible,[aria-pressed=true]) .azLayers i{opacity:.48}
+ html:not(.quiet,.lightSite) .azPaths a:before{animation:azSignal 2.5s ease-in-out infinite alternate}
+ html:not(.quiet,.lightSite) .gate:before{content:'';position:absolute;inset:-80%;background:repeating-conic-gradient(from 13deg,transparent 0deg 8deg,#ffdb8280 8.1deg,transparent 8.3deg 19deg,#73ffcb66 19.1deg,transparent 19.4deg 27deg);mask-image:radial-gradient(circle,transparent 4%,black 15%,transparent 35%);animation:azWarp .46s ease-in both}
+ .gate .azCracks{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#ffedbf;stroke-width:.24;animation:azBreak .42s both}
+}
+@media(min-width:741px) and (hover:hover) and (prefers-reduced-motion:no-preference){
+ html:not(.quiet,.lightSite) .cast .roleArt:is(:hover,:focus-visible) .azLayers img{opacity:1;transform:translate(var(--px,0px),var(--py,-3px)) scale(1.045)}
+}
+@keyframes azSignal{to{box-shadow:0 0 16px 5px #fbd26899}}
+@keyframes azWarp{from{transform:scale(.17) rotate(-8deg)}to{transform:scale(2.5) rotate(5deg)}}
+@keyframes azBreak{0%{transform:scale(.1);opacity:0}38%{opacity:.95}100%{transform:scale(2);opacity:0}}
+
+@media(prefers-reduced-motion:no-preference){html:not(.quiet):not(.lightSite) .cast .roleArt[aria-pressed=true]:hover{transform:perspective(850px) translateY(-6px) rotateX(var(--rx,2deg)) rotateY(var(--ry,0deg))}}
+@media(prefers-reduced-motion:reduce){.cast .roleArt,.cast .roleArt:hover{transition:none!important;transform:none!important}}

@@ -219,40 +219,100 @@ if($('#proyek')){
  })
 }
 
-// Project a cloud of gold particles at different depths behind the content.
+// One shared particle and timeline layer, suspended while media or dialogs are open.
 {
  const canvas=document.createElement('canvas')
  canvas.id='dust'
  canvas.setAttribute('aria-hidden','true')
  document.body.prepend(canvas)
  const ctx=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
- const stars=Array.from({length:170},()=>({x:Math.random()-.5,y:Math.random(),z:.45+Math.random()*1.6}))
- let x=0,y=0,tx=0,ty=0,last=-100,frame
+ const stars=Array.from({length:145},()=>({x:Math.random(),y:Math.random(),z:.35+Math.random()}))
+ const colors=['#51f4be','#ffca66','#c699ff']
+ const photos=[]
+ let x=0,y=0,tx=0,ty=0,last=-100,frame,small,staticView,scroll=0,reverse=0,clock=0
  function paint(time){
-  if(time-last>32||reduce.matches){
+  const dt=Math.min(70,time-last)
+  if(dt>=(small?47:32)||staticView){
    last=time
-   x+=(tx-x)*.05;y+=(ty-y)*.05
-   const w=canvas.width,h=canvas.height
+   clock+=staticView?0:dt*(time<reverse?-7:1)
+   const t=clock*.00035,w=canvas.width,h=canvas.height
+   const tint=colors[document.documentElement.dataset.cast]||colors[0]
+   x+=(tx-x)*.1;y+=(ty-y)*.1
+   scroll+=(scrollY-scroll)*.12
+   const px=(.5-x)*w,py=(.5-y)*h
    ctx.clearRect(0,0,w,h)
-   ctx.fillStyle='#ffe09a'
-   for(const star of stars){
-    const z=star.z
-    const sx=w/2+(star.x*w*1.75+x*52)/z
-    const sy=((star.y+1-time*.000012/z)%1+1)%1*h+y*42/z
-    ctx.globalAlpha=.38/z
-    ctx.beginPath();ctx.arc(sx,sy,1.25/z,0,2*Math.PI);ctx.fill()
+   ctx.save()
+   if(!staticView){
+    for(let i=0;i<(small?2:3);i++){
+     const a=w*(.5+.47*Math.cos(t*.32+i*2.6))+x*70
+     const b=h*(.5+.42*Math.sin(t*.5+i*2.9))+y*55
+     const g=ctx.createRadialGradient(a,b,0,a,b,Math.max(w,h)*.57)
+     g.addColorStop(0,(i?colors[i]:tint)+(i?'12':'24'))
+     g.addColorStop(1,'transparent')
+     ctx.fillStyle=g;ctx.fillRect(0,0,w,h)
+    }
+    for(let i=0;i<(small?4:8);i++){
+     const side=i%2?-1:1,depth=.45+i*.1
+     const color=i%3?tint:'#ffcf76'
+     const point=u=>{
+      const a=w*(side<0?1-u:u)
+      const b=h*(.51+side*(.31-i*.023)*Math.cos(u*4.4+t*.38+scroll*.00055)+Math.sin(u*7+t*.6)*.047)+y*depth*64
+      const bend=small?0:Math.exp(-((a-px)**2+(b-py)**2)/22000)
+      return [a+x*depth*50+(a-px)*bend*.52,b+(b-py)*bend*.52]
+     }
+     ctx.beginPath()
+     for(let j=-2;j<=62;j++)ctx.lineTo(...point(j/60))
+     ctx.strokeStyle=color;ctx.globalAlpha=.17;ctx.lineWidth=depth;ctx.stroke()
+     ctx.globalAlpha=.032;ctx.lineWidth=6;ctx.stroke()
+     const u=((t*.18+i*.31)%1+1)%1
+     const [a,b]=point(u)
+     ctx.beginPath();ctx.arc(a,b,2*depth,0,7);ctx.fillStyle=color;ctx.globalAlpha=.78;ctx.fill()
+     const [ax,ay]=point(.26),[bx,by]=point(.68)
+     ctx.beginPath();ctx.moveTo(ax,ay);ctx.bezierCurveTo(ax+w*side*.17,ay,bx-w*side*.16,by+side*90,bx,by+side*115)
+     ctx.globalAlpha=.14;ctx.lineWidth=.9;ctx.stroke()
+    }
+    if(!small)photos.forEach((img,i)=>{
+     if(!img.naturalWidth)return
+     const k=i%2?1:-1,r=Math.min(66,w*.05)
+     ctx.save()
+     ctx.translate(w*(.5+k*.46)+x*42,h*(((i*.27+.15+t*.019-scroll*.00015)%1+1)%1))
+     ctx.rotate(.24*Math.sin(i+t*.5))
+     ctx.beginPath();ctx.moveTo(-r*.78,-r);ctx.lineTo(r,-r*.62);ctx.lineTo(r*.22,r);ctx.lineTo(-r*.9,r*.36);ctx.closePath()
+     ctx.clip();ctx.globalAlpha=.26
+     const n=Math.min(img.width,img.height)
+     ctx.drawImage(img,i*n,0,n,n,-r,-r,r*2,r*2)
+     ctx.strokeStyle='#ffe398';ctx.lineWidth=2;ctx.globalAlpha=.55;ctx.stroke();ctx.restore()
+    })
    }
+   ctx.fillStyle='#ffe09a'
+   for(const {x:a,y:b,z} of stars.slice(0,small?50:145)){
+    const sx=a*w+x*58*z,sy=((b-(t*.034+scroll*.00022)*z)%1+1)%1*h+y*48*z
+    ctx.globalAlpha=.36*z
+    ctx.beginPath();ctx.arc(sx,sy,1.45*z,0,7);ctx.fill()
+   }
+   ctx.restore()
   }
-  if(!reduce.matches&&!document.documentElement.classList.contains('quiet')&&!document.hidden&&!$('dialog[open]'))frame=requestAnimationFrame(paint)
+  if(!staticView)frame=requestAnimationFrame(paint)
  }
  function reset(){
   cancelAnimationFrame(frame)
-  canvas.width=innerWidth;canvas.height=innerHeight
-  last=-100
-  paint(reduce.matches?0:performance.now())
+  if(!ctx||document.hidden||$('dialog[open]'))return
+  small=innerWidth<800||navigator.connection?.saveData||navigator.deviceMemory<=2
+  staticView=reduce.matches||document.documentElement.matches('.quiet,.lightSite')
+  if(!small&&!staticView&&!photos.length&&$('#beranda')){
+   const img=new Image()
+   img.decoding='async';img.fetchPriority='low';img.src='assets/glass-memories.webp'
+   photos.push(img,img,img,img)
+  }
+  canvas.width=Math.min(innerWidth,1700);canvas.height=Math.min(innerHeight,1350)
+  last=-100;paint(performance.now())
  }
- addEventListener('pointermove',e=>{tx=.5-e.clientX/innerWidth;ty=.5-e.clientY/innerHeight})
+ addEventListener('pointermove',e=>{tx=.5-e.clientX/innerWidth;ty=.5-e.clientY/innerHeight},{passive:true})
  addEventListener('resize',reset)
+ addEventListener('pageshow',e=>{
+  if(e.persisted||performance.getEntriesByType('navigation')[0]?.type==='back_forward')reverse=performance.now()+970
+  reset()
+ })
  reduce.addEventListener('change',reset)
  document.addEventListener('visibilitychange',reset)
  const dustWatch=new MutationObserver(reset)
@@ -260,9 +320,6 @@ if($('#proyek')){
  dustWatch.observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']})
  reset()
 }
-
-
-
 
 // Tilt each panel around its own center, with a separate layer for foreground art.
 const motion=matchMedia('(prefers-reduced-motion: no-preference) and (pointer:fine)')

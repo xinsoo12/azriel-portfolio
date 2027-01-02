@@ -21,6 +21,7 @@ search.setAttribute('aria-label',search.placeholder)
 const results=menuBody.querySelector('.results')
 const modes=menuBody.querySelector('.modes')
 const choices=[
+ ['index.html#throne','The God of Stories','singgasana timeline throne'],
  ['index.html#cut','Director’s Cut','film perjalanan journey'],
  ['proyek.html#playground','Project Playground','simulasi demo apprentice sewa'],
  ['skill.html#radar','Skill Radar','teknologi pengalaman'],
@@ -263,7 +264,7 @@ function direct(){
  const key=location.hash
  if(key==='#comic')$('.roleTitle button')?.click()
  if(key==='#credits')$('.creditsBtn')?.click()
- if(['#stories','#world','#guestbook','#roles','#idcard','#journey','#behind','#playground','#roadmap','#radar'].includes(key))$(key)?.scrollIntoView()
+ if(['#throne','#stories','#world','#guestbook','#roles','#idcard','#journey','#behind','#playground','#roadmap','#radar'].includes(key))$(key)?.scrollIntoView()
 }
 addEventListener('hashchange',direct)
 direct()

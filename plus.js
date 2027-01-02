@@ -64,7 +64,7 @@ logo.addEventListener('click',e=>{
 })
 document.addEventListener('click',e=>{
  const a=e.target.closest('a')
- if(root.classList.contains('quiet')||!a||e.defaultPrevented||e.button||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||a.target||reduced.matches||!a.getAttribute('href')?.match(/^[a-z]+\.html/))return
+ if(root.matches('.quiet,.lightSite')||!a||e.defaultPrevented||e.button||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||a.target||reduced.matches||!a.getAttribute('href')?.match(/^[a-z]+\.html/))return
  e.preventDefault()
  if(a.pathname===location.pathname&&a.search===location.search&&a.hash){
   if(location.hash===a.hash)window.dispatchEvent(new Event('hashchange'))
@@ -74,6 +74,7 @@ document.addEventListener('click',e=>{
  if($('.gate'))return
  document.body.insertAdjacentHTML('beforeend','<div class="gate" aria-hidden="true"></div>')
  const gate=$('.gate')
+ gate.insertAdjacentHTML('beforeend','<svg class="azCracks" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 6L19 32 37 33 50 50 46 75 37 81 34 100M19 32L8 47 0 45M50 50L72 40 80 23 100 11M72 40L89 47 100 45M50 50L68 58 71 80 87 100M50 50L23 60 0 91M37 33L42 16 34 0"/></svg>')
  for(let i=0;i<5;i++){
   const ring=document.createElement('i')
   ring.style.setProperty('--delay',(-i*68)+'ms')

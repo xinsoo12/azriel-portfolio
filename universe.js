@@ -272,3 +272,61 @@
  }
  addEventListener('hashchange',jump);jump()
 })()
+// Story branches and layered portraits. These enhancements never intercept navigation.
+;(()=>{
+ const html=document.documentElement
+ const inactive=()=>reduced.matches||html.matches('.quiet,.lightSite')
+ const cast=[...document.querySelectorAll('.cast .roleArt')]
+ const motifs=[
+  '<text x="7" y="46">&lt;/&gt;</text><text x="74" y="64">{ }</text><path d="M0 59H14L22 51H32M100 77H91L85 71H72M6 26H15L24 35"/>',
+  '<path d="M-5 82Q35 59 65 67T108 33M-5 85Q27 63 56 71T110 50M0 39Q23 28 42 33T100 19"/><path fill="currentColor" d="M10 67l6 -11 -1 9zM83 45l8 -9 -4 11z"/>',
+  '<path d="M0 15L14 26 9 40 27 57 0 76M27 57L44 64 40 80 53 87 49 100M100 24L91 37 93 50 78 58 86 72 69 81 72 100M78 58L63 63 54 59M14 26L28 19M86 72L100 70"/>'
+ ]
+ const art=['az-dev-v6','az-leader-v6','az-creative-v6']
+ function setCast(i){
+  html.dataset.cast=i
+  try{sessionStorage.setItem('az-tone',i)}catch{}
+ }
+ let start=cast.findIndex(b=>b.getAttribute('aria-pressed')==='true')
+ if(start<0)try{start=Number(sessionStorage.getItem('az-tone'))}catch{}
+ setCast([0,1,2].includes(start)?start:0)
+ cast.forEach((card,i)=>{
+  const layer=document.createElement('div')
+  layer.className='azLayers'
+  layer.setAttribute('aria-hidden','true')
+  layer.innerHTML='<img alt="" src="assets/'+art[i]+'.webp"><svg viewBox="0 0 100 100" preserveAspectRatio="none">'+motifs[i]+'</svg><i></i>'
+  card.prepend(layer)
+  function tilt(x,y){
+   for(const [k,v] of Object.entries({rx:-y*9+'deg',ry:x*11+'deg',px:x*10+'px',py:y*8+'px',hx:50+x*100+'%',hy:50+y*100+'%'}))card.style.setProperty('--'+k,v)
+  }
+  function follow(e){
+   if(inactive()||e.pointerType==='touch')return
+   const r=card.getBoundingClientRect()
+   tilt((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5)
+  }
+  card.addEventListener('pointermove',follow)
+  card.addEventListener('pointerleave',()=>tilt(0,0))
+  card.addEventListener('click',()=>{
+   setCast(i)
+   if(inactive()||!layer.animate)return
+   const svg=layer.querySelector('svg')
+   svg.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,offset:.4},{opacity:.55,transform:'scale(1)'}],{duration:600})
+   layer.querySelector('i').animate([{transform:'translateX(-100%)'},{transform:'translateX(100%)'}],{duration:720})
+  })
+ })
+ if(document.querySelector('#beranda')){
+  const throne=document.createElement('section')
+  throne.id='throne'
+  throne.className='wrap azThrone'
+  throne.innerHTML='<h2>The God of <span>Stories</span></h2><div class="azSeat"><img loading="lazy" width="1672" height="941" src="assets/throne.webp" alt="'+tr('Azriel di singgasana dengan empat cabang waktu','Azriel on a throne holding four timelines')+'"><div class="azPaths"></div></div><blockquote>“Every choice creates a timeline. Every timeline tells a story. And this is mine.”</blockquote>'
+  const links=[['proyek','Proyek','Projects'],['galeri','Kenangan','Memories'],['pengalaman','Pengalaman','Experience'],['tentang','Tentang saya','About me']]
+  links.forEach(([page,id,eng])=>{
+   const a=document.createElement('a')
+   a.href=page+'.html'+location.search
+   a.textContent=tr(id,eng)+' ↗'
+   throne.querySelector('.azPaths').append(a)
+  })
+  document.querySelector('main').append(throne)
+  if(location.hash==='#throne')requestAnimationFrame(()=>throne.scrollIntoView())
+ }
+})()
