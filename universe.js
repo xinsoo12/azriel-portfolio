@@ -318,7 +318,7 @@
   const throne=document.createElement('section')
   throne.id='throne'
   throne.className='wrap azThrone'
-  throne.innerHTML='<h2>The God of <span>Stories</span></h2><div class="azSeat"><img loading="lazy" width="1672" height="941" src="assets/throne.webp" alt="'+tr('Azriel di singgasana dengan empat cabang waktu','Azriel on a throne holding four timelines')+'"><div class="azPaths"></div></div><blockquote>“Every choice creates a timeline. Every timeline tells a story. And this is mine.”</blockquote>'
+  throne.innerHTML='<h2>The God of <span>Stories</span></h2><div class="azSeat"><img loading="lazy" width="1672" height="941" src="assets/throne-denim.webp" alt="'+tr('Azriel di singgasana dengan empat cabang waktu','Azriel on a throne holding four timelines')+'"><div class="azPaths"></div></div><blockquote>“Every choice creates a timeline. Every timeline tells a story. And this is mine.”</blockquote>'
   const links=[['proyek','Proyek','Projects'],['galeri','Kenangan','Memories'],['pengalaman','Pengalaman','Experience'],['tentang','Tentang saya','About me']]
   links.forEach(([page,id,eng])=>{
    const a=document.createElement('a')

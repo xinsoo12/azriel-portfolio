@@ -35,7 +35,7 @@ dialog.mvEnd{padding:0 0 25px;max-height:92dvh;width:min(92vw,870px);border-radi
 .mvGold{--azTone:#ffdc66!important;--gold:#ffe389!important}
 .mvGold .azSeat,.mvGold .mvForest,.mvGold .roleArt[aria-pressed=true]{box-shadow:0 0 38px #22f4ac48,0 0 0 2px #ffd579}
 .mvGold .mvEnd,.mvGold .azSeat img{filter:saturate(1.25)}
-.azSeat img{transform:scale(var(--scale,1));transform-origin:50% 40%}
+.azSeat img{transform:scale(var(--scale,1));transform-origin:50% 95%}
 .azPaths a.mvLit{box-shadow:0 0 22px #ffd96851;border-color:#fff1ba}
 .spin .identity{isolation:isolate}
 .spin .identity img{object-fit:cover;object-position:50% 16%}
